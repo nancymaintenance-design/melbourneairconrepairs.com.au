@@ -1,0 +1,195 @@
+.home-brands {
+  --brands-transition:clamp(2rem,4vw,4.5rem);
+  --brands-inset:clamp(1rem,4vw,4.25rem);
+  --brands-gap:clamp(.9rem,2.35vw,2.65rem);
+  --brands-cell:clamp(7.9rem,12vw,12rem);
+  --brands-logo-height:clamp(2.75rem,4.1vw,4rem);
+  padding-block:var(--brands-transition);
+  color:#102f3b;
+  background:linear-gradient(
+    180deg,
+    #0a2a36,
+    #fff var(--brands-transition),
+    #fff calc(100% - var(--brands-transition)),
+    #0a2a36
+  );
+}
+
+.home-brands-content {
+  padding-block:clamp(1.8rem,4.25vw,4.15rem) clamp(1.6rem,3vw,3rem);
+  background:#fff;
+}
+
+.home-brands-heading {
+  margin-block:0 clamp(1.7rem,4.2vw,3.8rem);
+  font-size:clamp(1.95rem,3.55vw,3.55rem);
+  font-weight:760;
+  letter-spacing:-.032em;
+  line-height:1.18;
+  text-align:center;
+  text-wrap:balance;
+}
+
+.home-brands-heading span {display:inline-block}
+
+.home-brands-heading em {
+  position:relative;
+  display:inline-block;
+  color:#9d3816;
+}
+
+:lang(zh) .home-brands-heading em {font-style:normal}
+
+.home-brands-heading em::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -.16em;
+  height:.13em;
+  border-top:.072em solid #e46736;
+  border-radius:50%;
+}
+
+.home-brands-stage {
+  max-width:160rem;
+  margin-inline:auto;
+}
+
+.home-brands-lane + .home-brands-lane {
+  margin-top:clamp(.8rem,1.8vw,1.6rem);
+  padding-top:clamp(.95rem,2vw,1.8rem);
+  border-top:1px solid #e4edf0;
+}
+
+.home-brands-lane-title {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  margin:0 0 .6rem;
+  color:#365461;
+  font-size:clamp(.75rem,1vw,.9rem);
+  font-weight:720;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+}
+
+.home-brands-lane-title::before {
+  content:"";
+  flex:none;
+  width:1rem;
+  height:2px;
+  border-radius:2px;
+  background:#e46736;
+}
+
+.home-brands-viewport {
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-padding-inline:var(--brands-inset);
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+}
+
+.home-brands-viewport::-webkit-scrollbar {display:none}
+
+.home-brands-viewport.is-dragging {
+  scroll-snap-type:none;
+  user-select:none;
+}
+
+.home-brands-track {
+  display:flex;
+  width:max-content;
+  min-width:100%;
+  gap:var(--brands-gap);
+  margin:0;
+  padding:.5rem var(--brands-inset);
+  list-style:none;
+}
+
+.home-brands-track > li {
+  flex:0 0 var(--brands-cell);
+  min-width:0;
+  scroll-snap-align:start;
+}
+
+.home-brands-tile {
+  display:grid;
+  place-items:center;
+  min-height:calc(var(--brands-logo-height) + 1rem);
+  height:100%;
+  padding-inline:.2rem;
+  text-align:center;
+}
+
+.home-brands-logo {
+  display:grid;
+  place-items:center;
+  width:100%;
+}
+
+.home-brands-logo-dark {
+  padding:.45rem .65rem;
+  border-radius:.4rem;
+  background:#102f3b;
+}
+
+.home-brands-logo img {
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:var(--brands-logo-height);
+  object-fit:contain;
+}
+
+.home-brands-logo img[src$=".svg"] {height:var(--brands-logo-height)}
+
+.home-brands-logo-dark img {max-height:calc(var(--brands-logo-height) - .9rem)}
+
+.home-brands-name {
+  font-size:clamp(.85rem,1.25vw,1.1rem);
+  font-weight:740;
+  line-height:1.23;
+}
+
+.home-brands-viewport:focus-visible {
+  outline:2px solid #196079;
+  outline-offset:-2px;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .home-brands-viewport.is-looping {
+    display:flex;
+    padding-inline-start:var(--brands-inset);
+    scroll-snap-type:none;
+    --brands-fade:min(5vw,3rem);
+    mask-image:linear-gradient(90deg,transparent,#000 var(--brands-fade),#000 calc(100% - var(--brands-fade)),transparent);
+  }
+  .home-brands-viewport.is-looping:focus-visible {mask-image:none}
+  .home-brands-viewport.is-looping .home-brands-track {
+    flex:none;
+    min-width:0;
+    padding-inline:0 var(--brands-gap);
+  }
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .home-brands-viewport {cursor:grab}
+  .home-brands-viewport.is-dragging {cursor:grabbing}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .home-brands-viewport {
+    overflow:visible;
+    scroll-snap-type:none;
+    cursor:auto;
+  }
+  .home-brands-track {
+    display:grid;
+    justify-content:center;
+    width:auto;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,7.5rem),var(--brands-cell)));
+  }
+  .home-brands-repeat {display:none}
+}

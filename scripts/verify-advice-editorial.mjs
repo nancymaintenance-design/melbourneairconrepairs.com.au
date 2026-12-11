@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { readFile,writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { load } from 'cheerio';
+import { adviceArticles,articlePath } from '../src/advice-data.ts';
+import { adviceSeries,adviceSeriesPath } from '../src/advice-detail.ts';
+import { t,route } from '../src/content.ts';
+
+const normal=text=>text.replace(/\s+/g,' ').trim();
+const words=text=>text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)?.length??0;
+const han=text=>text.match(/\p{Script=Han}/gu)?.length??0;
+const entries=[...adviceArticles.map(item=>({...item,path:articlePath(item),heading:item.title,summary:item.excerpt,kind:'Article'})),...adviceSeries.map(item=>({...item,path:adviceSeriesPath(item.slug),kind:'CollectionPage'}))];
+assert.equal(entries.length,26,'All 23 articles and three system guides');
+const sources=new Map();
+const rows=[];
+for(const locale of ['en','zh']) for(const item of entries) {
+  const path=route(item.path,locale);
+  const html=await readFile(resolve('dist','.'+path,'index.html'),'utf8');
+  const $=load(html);
+  assert.equal($('main h1').length,1,path+' unique H1');
+  const ids=$('[id]').toArray().map(el=>$(el).attr('id'));
+  assert.equal(new Set(ids).size,ids.length,path+' unique HTML targets');
+  assert.equal(normal($('main h1').text()),normal(t(item.heading,locale)),path+' original core heading');
+  const canonical=new URL($('link[rel="canonical"]').attr('href'));
+  assert.equal(canonical.pathname,path,path+' independent canonical');
+  assert.equal(canonical.search+canonical.hash,'',path+' clean canonical');
+  assert.equal($('link[hreflang="en-AU"]').attr('href'),canonical.origin+item.path,path+' EN alternate');
+  assert.equal($('link[hreflang="zh-Hans"]').attr('href'),canonical.origin+route(item.path,'zh'),path+' ZH alternate');
+  assert.equal($('link[hreflang="x-default"]').attr('href'),canonical.origin+item.path,path+' default alternate');
+  const graph=JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
+  assert.equal(graph.filter(node=>node['@type']===item.kind).length,1,path+' appropriate schema');
+  assert.equal(graph.find(node=>node['@type']===item.kind).dateModified,item.updatedAt,path+' actual revision date');
+  const chapters=$('.advice-detail-chapter');
+  assert.ok(chapters.length>=5,path+' substantive chapters');
+  assert.equal(chapters.length,item.sections.length,path+' complete editorial content');
+  chapters.each((index,el)=>{
+    const chapter=$(el);
+    assert.equal(chapter.attr('id'),'section-'+(index+1),path+' stable chapter anchor');
+    assert.equal(normal(chapter.children('h2').text()),normal(t(item.sections[index].heading,locale)),path+' complete chapter heading');
+    assert.equal(normal(chapter.children('p').toArray().map(p=>$(p).text()).join(' ')),normal(t(item.sections[index].copy,locale)),path+' complete native-text paragraphs');
+    assert.equal(chapter.find('[hidden],[aria-hidden="true"],details').length,0,path+' readable body not hidden');
+  });
+  const body=item.sections.map(section=>t(section.copy,locale)).join(' ');
+  const size=locale==='en'?words(body):han(body);
+  assert.ok(size>=(locale==='en'?350:600),path+' technical content depth, got '+size);
+  assert.ok(!/(?:^|\n\n)(?:You (?:should|must)|Make sure|Please check|请(?:检查|记录|提供)|先(?:检查|记录))/i.test(body),path+' service-team perspective');
+  assert.equal($('.advice-detail-references,#article-references,#series-references,.advice-detail-source-kind').length,0,path+' technical references removed');
+  assert.equal($('.advice-detail a[href="#article-references"],.advice-detail a[href="#series-references"]').length,0,path+' reference contents entries removed');
+  const externalLinks=$('.advice-detail a[href]').toArray().filter(el=>new URL($(el).attr('href'),canonical).origin!==canonical.origin);
+  assert.equal(externalLinks.length,0,path+' no related external links');
+  assert.ok(item.sources?.length>=2,path+' private editorial research retained');
+  item.sources.forEach(source=>{
+    const url=new URL(source.url);
+    assert.equal(url.protocol,'https:',path+' source protocol');
+    assert.ok(['manufacturer','paper','forum','public'].includes(source.kind),path+' source type');
+    assert.ok(source.supports?.every(copy=>copy.trim().length>10),path+' scoped reference explanation');
+    assert.ok(!html.includes(source.url),path+' research URL not emitted in HTML or metadata');
+    sources.set(source.url,{url:source.url,kind:source.kind,label:source.label[0],domain:url.hostname});
+  });
+  for(const toc of $('.advice-detail-toc nav,.advice-detail-toc-mobile nav').toArray()) {
+    const anchors=$(toc).find('a');
+    assert.ok(anchors.length>=chapters.length,path+' complete contents');
+    anchors.each((_,el)=>assert.equal($($(el).attr('href')).length,1,path+' valid contents target'));
+  }
+  assert.equal($('.advice-detail-toc-mobile').attr('open'),undefined,path+' native mobile contents closed');
+  const enquiry=new URL($('.advice-detail-enquiry').attr('href'),canonical);
+  assert.equal(enquiry.pathname,route('/contact/',locale),path+' localised shared enquiry');
+  assert.equal(enquiry.hash,'#enquiryForm',path+' shared enquiry form');
+  assert.ok(['installation','repairs','maintenance','replacement','optimisation'].includes(enquiry.searchParams.get('service')),path+' valid service preselection');
+  if(item.kind==='Article') assert.equal(enquiry.searchParams.get('article'),item.slug,path+' article context');
+  if(item.slug==='heat-pump-chiller-not-heating') assert.match($('.advice-detail-enquiry').text(),locale==='en'?/heating fault/:/供暖故障/,path+' heating enquiry matches article');
+  assert.ok($('.advice-detail-service-context').attr('href')?.startsWith(route('/services/',locale)),path+' contextual service link');
+  assert.equal($('.advice-detail-hero .advice-detail-cover img[width][height][alt]').length,1,path+' real accessible hero asset');
+  assert.equal($('.advice-detail form').length,0,path+' articles use shared enquiry destination');
+  rows.push({path,chapters:chapters.length,contentSize:size,externalLinks:externalLinks.length,referencesRendered:false,privateResearchSources:item.sources.length,heading:t(item.heading,locale)});
+}
+const sourceList=[...sources.values()];
+assert.ok(sourceList.filter(source=>source.kind==='paper').length>=4,'Several distinct research papers');
+assert.ok(sourceList.filter(source=>source.kind==='forum').length>=4,'Several real forum discussions');
+const forumDomains=[...new Set(sourceList.filter(source=>source.kind==='forum').map(source=>source.domain))];
+assert.ok(forumDomains.length>=3,'Forum research covers multiple communities');
+const result={date:'2026-12-11',passed:true,pages:rows.length,entries:entries.length,uniqueSources:sourceList.length,forumDomains,sourceKinds:Object.fromEntries(['manufacturer','paper','forum','public'].map(kind=>[kind,sourceList.filter(source=>source.kind===kind).length])),rows,sources:sourceList};
+await writeFile(resolve('../reports/advice-editorial-verification.json'),JSON.stringify(result,null,2));
+console.log(`Editorial verification passed: ${rows.length} pages, ${entries.length} distinct guides, no technical reference sections or related external links; ${sourceList.length} research sources retained privately.`);

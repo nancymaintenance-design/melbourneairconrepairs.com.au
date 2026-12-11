@@ -1,0 +1,28 @@
+{
+  "name": "ellis-melbourne-hvac",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.ts",
+    "preview": "node scripts/preview.mjs",
+    "lint": "eslint src scripts",
+    "check": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "domhandler": "^5.0.3",
+    "esbuild": "^0.25.0",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "lighthouse": "^13.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}
