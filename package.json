@@ -8,6 +8,7 @@
     "lint": "eslint src scripts",
     "check": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",
+    "verify:structured": "node scripts/verify-structured.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {

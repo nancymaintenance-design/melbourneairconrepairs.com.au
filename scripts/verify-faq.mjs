@@ -6,6 +6,7 @@ import { chromium, expect } from '@playwright/test';
 import { load } from 'cheerio';
 import { ownerPath } from '../src/content.ts';
 import { faqItems } from '../src/faq-data.ts';
+import { equipmentDetailPath, equipmentServiceSlugs } from '../src/service-destinations.ts';
 
 const origin = process.env.PREVIEW_ORIGIN || 'http://127.0.0.1:4179';
 const destinations = new Set();
@@ -44,10 +45,12 @@ for (const [locale,prefix] of [[0,''],[1,'/zh']]) {
   assert.equal(preload.attr('media'),undefined,url);
   assert.equal($('[data-faq-group]').length,6);
   const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
-  const schema = graph.find(section=>section['@type']==='FAQPage');
+  const schema = graph.find(section=>section['@type']==='CollectionPage');
   assert.ok(graph.some(section=>section['@type']==='BreadcrumbList'));
-  assert.equal(schema.mainEntity.length,faqItems.length);
-  const byQuestion = new Map(schema.mainEntity.map(question=>[question.name,question.acceptedAnswer.text]));
+  assert.ok(schema);
+  const questions = graph.filter(section=>section['@type']==='Question');
+  assert.equal(questions.length,faqItems.length);
+  const byQuestion = new Map(questions.map(question=>[question.name,question.acceptedAnswer.text]));
   assert.equal(byQuestion.size,faqItems.length);
   assert.equal($('details[data-faq-item]').length,faqItems.length);
   for (const item of faqItems) {
@@ -59,7 +62,8 @@ for (const [locale,prefix] of [[0,''],[1,'/zh']]) {
     assert.equal(answer,item.answer[locale]);
     assert.equal(byQuestion.get(title),answer);
     const nextSteps = node.find('.faq-answer a').map((_,anchor)=>$(anchor).attr('href')).get();
-    assert.deepEqual(nextSteps,[prefix + item.guide,prefix + ownerPath(item.owner)]);
+    const servicePath = item.system && equipmentServiceSlugs[item.system] ? equipmentDetailPath(item.system) : ownerPath(item.owner);
+    assert.deepEqual(nextSteps,[prefix + item.guide,prefix + servicePath]);
     nextSteps.forEach(path=>destinations.add(path));
     const guide = new URL(nextSteps[0],origin);
     const target = guide.pathname;
@@ -82,6 +86,11 @@ await Promise.all([...guideBacklinks].map(async ([path,expected])=>{
     assert.equal($(`main a[href="${href}"]`).length,1,path + ' → ' + href);
   }
 }));
+
+if (process.argv.includes('--static')) {
+  console.log(`FAQ static verification passed: ${faqItems.length} questions per language and ${links} related links.`);
+  process.exit(0);
+}
 
 const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || 'msedge'});
 try {
