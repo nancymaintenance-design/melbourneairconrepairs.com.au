@@ -10,7 +10,7 @@ import type { Page } from './pages.ts';
 import { serviceAreaPath, serviceAreas } from './service-areas-data.ts';
 import { equipmentDetailPath, equipmentServiceSlugs } from './service-destinations.ts';
 import type { AdviceSource } from './advice-research-types.ts';
-import { seriesRevisionFor } from './advice-research.ts';
+import { articleRevisionFor, seriesRevisionFor } from './advice-research.ts';
 
 type EditorialSection = { heading: Text; copy: Text };
 type Source = AdviceSource;
@@ -189,6 +189,7 @@ function enquiryPath(article:AdviceArticle) {
 }
 
 function articlePage(article:AdviceArticle, locale:Locale): Page {
+  const opening = articleRevisionFor(article.slug).opening ?? article.excerpt;
   const {title,excerpt,owner,image,alt,sections,updatedAt} = article;
   const displayDate = new Intl.DateTimeFormat(locale === 'en' ? 'en-AU' : 'zh-CN',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${updatedAt}T00:00:00Z`));
   const path = articlePath(article);
@@ -223,7 +224,7 @@ function articlePage(article:AdviceArticle, locale:Locale): Page {
   const serviceLabel:Text=device?['View '+t(device.name,'en')+' services','查看'+t(device.name,'zh')+'服务']:['View the related service','查看对应服务'];
   const enquiryLabel:Text=article.slug==='heat-pump-chiller-not-heating'?['Discuss a heating fault','咨询供暖故障']:article.issue&&enquiryLabels[article.issue]||['Discuss your equipment','咨询设备服务'];
   const actions:HeaderActions={servicePath,serviceLabel,enquiry:enquiryPath(article),enquiryLabel};
-  const html = `<article class="advice-detail advice-detail-article" data-advice-slug="${escape(article.slug)}">${contentHeader(locale,title,excerpt,category,metadata,cover(image,alt,imageDimensions[image],locale),actions)}${contentSections(sections,tocTail,questions + cta + related + coverage,locale)}</article>`;
+  const html = `<article class="advice-detail advice-detail-article" data-advice-slug="${escape(article.slug)}">${contentHeader(locale,title,opening,category,metadata,cover(image,alt,imageDimensions[image],locale),actions)}${contentSections(sections,tocTail,questions + cta + related + coverage,locale)}</article>`;
   return {path,title:t(title,locale),description:t(excerpt,locale),image,html,parent:'/advice/',schema:{
     '@type':'Article',headline:t(title,locale),description:t(excerpt,locale),dateModified:updatedAt,
     articleSection:t(adviceClusters[article.cluster],locale),author:{'@type':'Organization',name:brand},publisher:{'@type':'Organization',name:brand}

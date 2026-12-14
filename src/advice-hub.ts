@@ -105,7 +105,7 @@ function seriesSection(locale: Locale) {
 function faqEntry(locale: Locale) {
   return `<section class="insights-faq-entry" data-nav-tone="light" aria-labelledby="insights-faq-title"><div class="wrap">
     <div><h2 id="insights-faq-title">${value(['Air conditioning service FAQs','空调服务常见问题'],locale)}</h2>
-      <p>${value(['Short answers cover service scope, appointments and common equipment concerns.','简短问答涵盖服务范围、预约安排与常见设备问题。'],locale)}</p></div>
+      <p>${value(['Find answers about our services, appointments and common equipment problems.','了解我们能提供哪些服务、怎样预约，以及常见设备问题如何处理。'],locale)}</p></div>
     ${link(['Browse FAQs ↗','浏览常见问题 ↗'],'/faq/',locale,'insights-text-link insights-link-accent')}
   </div></section>`;
 }

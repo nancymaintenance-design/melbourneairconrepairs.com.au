@@ -13,8 +13,8 @@ const paragraphs: readonly Text[] = [
     '物业维修让我们一直把建筑和里面的人放在一起考虑。住宅承载着家人的生活与休息；出租物业关系着住户的日常和业主的维护安排；商业空间则需要兼顾营业、租户和进场条件。我们关注设备，也把施工对这些日常活动的影响纳入安排。'
   ],
   [
-    'Honest communication and fair pricing have been part of our approach from the outset. We explain the confirmed problem, the proposed scope and the practical options. When further investigation is needed, we say so; when additional work is identified, we discuss it before proceeding. We follow up after completion and make room for feedback, so the next steps are clear.',
-    '诚信沟通与合理报价，是我们一直坚持的服务原则。我们把已确认的问题、工作范围和可行做法讲清楚；需要进一步检查的部分如实说明，涉及额外工作时先沟通。完工后继续跟进，也认真听取反馈，让客户清楚完成了什么、后续还有哪些事项。'
+    'Honest communication and fair pricing have been part of our approach from the outset. We explain the confirmed problem, the work we recommend and the practical options. When further investigation is needed, we say so; when additional work is identified, we discuss it before proceeding. We follow up after completion and make room for feedback, so the next steps are clear.',
+    '诚信沟通与合理报价，是我们一直坚持的服务原则。我们会讲清已确认的问题、建议的处理方法和其他可行做法；需要进一步检查的部分如实说明，涉及额外工作时先沟通。完工后继续跟进，也认真听取反馈，让客户清楚完成了什么、后续还有哪些事项。'
   ],
   [
     'We carry that approach into our air conditioning and HVAC work today. We consider the unit, its connected systems and the property around it when planning installation, repairs or replacement. We coordinate access and isolation, check operation after the work, and explain what was checked at handover. Ongoing maintenance is then planned around the equipment, its use and the site’s access conditions.',
@@ -24,10 +24,10 @@ const paragraphs: readonly Text[] = [
 
 const practices: readonly {title: Text; copy: Text}[] = [
   {
-    title:['Listen before defining the work','听清需求，再定范围'],
+    title:['Start by listening','先听清您的需求'],
     copy:[
-      'We understand how the problem affects the people using the space before agreeing on the inspection and work scope.',
-      '我们先了解问题对空间使用的影响，再确定检查与施工范围。'
+      'We understand how the problem affects the people using the space so we can plan the inspection and work around their needs.',
+      '我们先了解问题怎样影响您的日常使用，再安排检查和施工。'
     ]
   },
   {
@@ -38,10 +38,10 @@ const practices: readonly {title: Text; copy: Text}[] = [
     ]
   },
   {
-    title:['Keep the next steps connected','完工后，继续衔接'],
+    title:['Explain what comes next','完工后，说清后续事项'],
     copy:[
       'We explain the completed work and follow-up items, with a clear path into equipment care and maintenance.',
-      '我们说明已完成的工作与后续事项，把设备保养和问题跟进接上。'
+      '我们说明已完成的工作与后续事项，让您了解后续怎样保养设备、跟进问题。'
     ]
   }
 ];

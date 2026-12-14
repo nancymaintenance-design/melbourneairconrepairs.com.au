@@ -17,7 +17,7 @@ export function buildServiceCategory(owner:Owner, locale:Locale):Page {
   const [width,height] = imageDimensions[owner.image];
   const context = getServiceContent(owner.slug).sections.filter(section=>!equipmentServiceSlugs[section.id]);
   const work:readonly [Text,Text][] = [
-    [['Scope agreed around the site','结合现场确认范围'],['We consider how the space is used, the equipment serving it and practical installation or maintenance access before agreeing the work.','我们先结合空间用途、设备状态及安装维护通道确认工作范围，再安排对应设备的施工或检修。']],
+    [['Work planned around your property','结合您的物业安排工作'],['We consider how the space is used, the equipment serving it and practical installation or maintenance access before agreeing the work.','我们先了解空间用途、设备状况和检修通道，再安排适合现场的安装或维修。']],
     [['Operating checks at handover','交付时核验实际运行'],['The completed work is checked against the agreed scope, with relevant operation, drainage, airflow or control checks recorded for the equipment involved.','我们按约定范围核验完工结果，结合具体设备记录运行、排水、风量或控制检查结果。']],
     [['Access for ongoing maintenance','为后续维护留出条件'],['We consider filter access, service clearances, isolation and replacement routes so later work can be planned with fewer avoidable disruptions.','我们把滤网拆取、设备检修净空、隔离和部件更换通道纳入考虑，减少后续维护时可避免的干扰。']]
   ];

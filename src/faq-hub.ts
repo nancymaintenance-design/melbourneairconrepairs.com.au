@@ -158,7 +158,7 @@ function prepare(locale: Locale) {
   return `<section class="faq-prepare" id="faq-prepare" data-nav-tone="light" aria-labelledby="faq-prepare-title"><div class="wrap faq-prepare-grid">
     <div class="faq-prepare-copy"><p class="eyebrow">${value(['Service enquiries','服务咨询'],locale)}</p>
     <h2 class="display" id="faq-prepare-title">${value(['Air conditioning service enquiry details','空调服务预约与报价资料'],locale)}</h2>
-    <p>${value(['Equipment details, symptoms and site access help our team assess the work and discuss a quote. Asset records and alarm history also help with commercial HVAC and plant enquiries.','设备型号、故障表现和进场条件，有助于专业空调团队评估工作范围与报价。商业物业和机房项目的设备台账、报警记录，也能为技术判断提供依据。'],locale)}</p>
+    <p>${value(['Equipment details, symptoms and site access help our team assess the work and discuss a quote. Asset records and alarm history also help with commercial HVAC and plant enquiries.','告诉我们设备型号、故障表现和检修条件，我们会据此评估需要做的工作和报价。商业物业或机房如有设备台账、报警记录，也可以一并提供。'],locale)}</p>
     <div class="faq-prep-contacts"><a href="${phoneLink}">${phone}</a><a href="mailto:${email}">${email}</a><address>${address}</address></div></div>
     <div><ol class="faq-prepare-list">${prep.map(([title,copy],index)=>`<li><span class="faq-prepare-number" aria-hidden="true">0${index + 1}</span><h3>${value(title,locale)}</h3><p>${value(copy,locale)}</p></li>`).join('')}</ol>
       <div class="faq-enquiry"><div><h3>${value(['Still have a question about your system?','还有关于您设备的问题？'],locale)}</h3><p>${value(['Send your equipment, location and symptoms to our team.','把设备、地点和症状发给我们的专业空调团队。'],locale)}</p></div>

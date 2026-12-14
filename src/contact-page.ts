@@ -47,7 +47,7 @@ function resources(locale: Locale) {
   return `<section class="resources" data-nav-tone="light" aria-labelledby="contact-resources-title"><div class="wrap">
     <div class="resources-head"><div><p class="eyebrow">${value(['Helpful resources','咨询准备'],locale)}</p>
       <h2 class="display" id="contact-resources-title">${value(['Prepare for your enquiry','先准备一点，沟通会更快。'],locale)}</h2></div>
-      <p>${value(['Find your equipment type, gather a few site details or look up a question before speaking with us.','可以先识别设备、整理现场信息，或查看常见问题，再和我们的专业空调团队联系。'],locale)}</p>
+      <p>${value(['You can contact us even if you are unsure which system you have. These guides can help you describe the equipment or problem.','不确定机型也可以直接联系我们。下面的指南可以帮助您描述设备或遇到的问题。'],locale)}</p>
     </div>
     <div class="resource-grid">
       <article class="resource-card">
@@ -59,7 +59,7 @@ function resources(locale: Locale) {
       </article>
       <article class="resource-card light"><div class="copy">
         <small>${value(['Quote preparation','报价准备'],locale)}</small><h3>${value(['What helps before a quote?','报价前可以准备什么？'],locale)}</h3>
-        <p>${value(['Send the details you already have so we can check the work and access requirements.','可以先提供已有资料，方便我们核对工作范围和进场条件。'],locale)}</p>
+        <p>${value(['Send the details you already have so we can check the work and access requirements.','可以提供手头已有的资料，我们会据此了解需要处理的问题和检修条件。'],locale)}</p>
         <div class="check-list">${checklist.map((item,index)=>`<div><b aria-hidden="true">0${index+1}</b><span>${value(item,locale)}</span></div>`).join('')}</div>
       </div></article>
       <article class="resource-card orange"><div class="copy">

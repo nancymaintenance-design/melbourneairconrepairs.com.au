@@ -47,7 +47,7 @@ export const equipment: Equipment[] = [
       ['We isolate faults affecting one head or several rooms, including branch, sensor and communication issues.', '我们区分单台室内机和多个房间的故障，诊断支路、传感器及通讯问题。'],
       ['We service indoor filters, coils and drain lines and assess head-to-outdoor-unit compatibility before replacement.', '我们保养室内机滤网、盘管和排水管，并在换新前确认室内外设备的兼容性。']
     ],
-    overview: ['We compare the affected head with the healthy heads under the same operating conditions. That helps us distinguish local airflow or drainage problems from shared refrigerant and control faults, and scope an individual or whole-system replacement.', '我们在相同工况下对比故障室内机与正常室内机，区分局部风量或排水问题与共用冷媒、控制故障，并确定单台或整套更换范围。'],
+    overview: ['We compare the affected head with the healthy heads under the same operating conditions. That helps us distinguish local airflow or drainage problems from shared refrigerant and control faults, and compare replacing one unit with replacing the whole system.', '我们在相同工况下对比故障室内机与正常室内机，区分局部风量或排水问题与共用冷媒、控制故障，再比较更换单台设备或整套系统的做法。'],
     owner: 'residential-hvac'
   },
   {
@@ -207,7 +207,7 @@ export const equipment: Equipment[] = [
       ['We integrate or replace HVAC controllers, sensors and variable speed drives within the agreed controls scope.', '我们按约定的控制范围联接或更换暖通控制器、传感器和变频器。'],
       ['We review operating trends, setpoints and control sequences before adjustments and verify the agreed changes.', '我们在调校前审核运行趋势、设定值和控制顺序，并复核约定变更。']
     ],
-    overview: ['We use BMS trends with site measurements to distinguish controls faults from equipment faults. For mixed-brand sites or upgrades we define the interface and commissioning scope before work begins.', '我们把楼宇系统趋势与现场测量结合，区分控制故障和设备故障。涉及多品牌设备或改造时，我们在施工前确定接口和联调范围。'],
+    overview: ['We use BMS trends with site measurements to distinguish controls faults from equipment faults. For mixed-brand sites or upgrades we agree how the controls will connect and what commissioning is needed before work begins.', '我们把楼宇系统趋势与现场测量结合，区分控制故障和设备故障。涉及多品牌设备或改造时，我们在施工前确定接口和联调范围。'],
     owner: 'optimisation'
   },
   {

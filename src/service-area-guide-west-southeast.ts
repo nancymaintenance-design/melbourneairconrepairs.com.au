@@ -14,13 +14,13 @@ export const westGuide: RegionGuide = {
   faqHeading:['Questions about western-site access and plant outages','西区进场与机房停机常见问题'],
   faqIntro:['Discuss the loading schedule, affected areas and isolation responsibilities with the people who control the premises and equipment.','请与负责场地及设备的人员核对装卸时段、受影响区域及隔离责任。'],
   enquiryHeading:['Send the asset details and the operating constraints','提供设备资料及运营限制'],
-  enquiryIntro:['Tell us which western suburb the site is in, where the equipment is located, what has changed and when loading or shift changes restrict access. We can then discuss a defined inspection or maintenance scope.','请说明西区所在郊区、设备位置、异常变化，以及装卸或交接班对进场的限制，方便我们讨论明确的检查或维保范围。'],
+  enquiryIntro:['Tell us which western suburb the site is in, where the equipment is located, what has changed and when loading or shift changes restrict access. We can then plan the inspection or maintenance around your site.','请说明西区所在郊区、设备位置、异常变化，以及装卸或交接班对进场的限制，方便我们结合现场安排检查或维保。'],
   enquiryLabel:['Discuss HVAC work at your western site','沟通西区场地暖通需求'],
   scenarios:[
     {
       title:['Warehouse and logistics rooftop equipment','仓储与物流设施的屋顶设备'],
       setting:['A rooftop packaged unit can serve an occupied warehouse zone, dispatch office or adjoining commercial floor. Open loading doors, changed use and air distribution all affect what the occupants experience below.','屋顶整体式机组可能服务仓储在用区域、调度办公室或相邻商业空间。装卸门开启、用途变化及空气分配，都会影响室内人员感受到的冷暖效果。'],
-      approach:['We relate the reported conditions to the supply fan, filters, coils, controls and duct connections. Before a roof visit or changeover, we confirm the access route, approved isolation and any lifting or loading coordination required for that specific scope.','我们把现场现象与送风机、滤网、盘管、控制及风管接口对应检查。上屋面检修或换机前，先确认通道、获准的隔离方式，以及本次范围需要协调的吊运或装卸事项。'],
+      approach:['We relate the reported conditions to the supply fan, filters, coils, controls and duct connections. Before a roof visit or changeover, we confirm the access route, approved isolation and any lifting or loading coordination required for that specific scope.','我们把现场现象与送风机、滤网、盘管、控制及风管接口对应检查。上屋面检修或换机前，先确认通道、获准的隔离方式，以及这次作业需要配合的吊运或装卸安排。'],
       image:'hvac-rooftop',
       alt:['Packaged rooftop HVAC unit with two external duct connections','连接两条室外风管的屋顶整体式空调机组'],
       links:[{label:['Rooftop packaged unit services','屋顶整体式机组服务'],path:equipmentDetailPath('rooftop')},{label:['Air handling unit services','空气处理机组服务'],path:equipmentDetailPath('ahu')}]

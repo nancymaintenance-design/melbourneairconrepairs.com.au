@@ -2,7 +2,7 @@ import type { Text } from './content.ts';
 import type { AdviceEditorialRevision, AdviceTechnicalSource } from './advice-research-types.ts';
 
 type Row = readonly [Text,Text];
-const revision=(slug:string,excerpt:Text,rows:readonly Row[],sources:readonly AdviceTechnicalSource[]):AdviceEditorialRevision=>({slug,excerpt,sections:rows.map(([heading,copy])=>({heading,copy})),sources});
+const revision=(slug:string,excerpt:Text,rows:readonly Row[],sources:readonly AdviceTechnicalSource[],opening?:Text):AdviceEditorialRevision=>({slug,excerpt,sections:rows.map(([heading,copy])=>({heading,copy})),sources,opening});
 
 const heatPump:AdviceTechnicalSource={
   label:['Mitsubishi Electric Australia · MEHP-iS-G07 reversible heat pump','三菱电机澳洲 · MEHP-iS-G07 可逆式热泵'],
@@ -95,7 +95,7 @@ export const plantArticleRevisions:readonly AdviceEditorialRevision[]=[
         '对于风冷热泵，我们把化霜记录与室外条件、水温和回路投切放在同一时间轴上。化霜期间短时供热变化，要结合恢复情况及具体机组顺序判断，不能把每次能力下降都归为压缩机故障。不同机型对多个回路的管理方式也可能不同。我们区分正常中断、反复锁定、频繁启停和无法恢复供热，并据此决定是否需要在相似天气下继续观察，而不是在无关工况下贸然换件。'
       ]],
       [['The repair plan protects the operating building','维修方案兼顾楼宇持续使用'],[
-        'Once the limiting condition is supported by evidence, we define the equipment, component or water-side work needed. The proposal identifies access, isolation, permitted control changes and the shutdown window. Where the building depends on the remaining plant, we agree how availability will be maintained and what would stop the planned work from proceeding. We also separate a confirmed repair from any further investigation that depends on dismantling or a particular load. This makes the quotation clearer and reduces the risk of an incomplete changeover.',
+        'Once the limiting condition is supported by evidence, we recommend the equipment, component or water-side work needed. The proposal identifies access, isolation, permitted control changes and the shutdown window. Where the building depends on the remaining plant, we agree how availability will be maintained and what would stop the planned work from proceeding. We also separate a confirmed repair from any further investigation that depends on dismantling or a particular load. This makes the quotation clearer and reduces the risk of an incomplete changeover.',
         '有证据支持故障位置后，我们明确需要处理的是机组部件、控制接口还是水路。方案会列出进场、隔离、允许的控制修改和停机窗口。楼宇仍依赖其他机组时，我们先约定怎样维持服务，以及哪些条件不满足就不能开始计划作业。同时把已确认维修，与必须拆检或特定负荷下才能继续的调查分开，使报价范围清楚，减少换机或维修做到一半才发现条件不足的情况。'
       ]],
       [['We prove recovery at the plant and the rooms','我们同时核验主机与使用区域'],[
@@ -115,7 +115,7 @@ export const plantArticleRevisions:readonly AdviceEditorialRevision[]=[
       ]],
       [['Seal replacement also depends on the operating conditions','换密封也要看其工作条件'],[
         'We identify where the fluid escapes and confirm the installed seal type, pump model and operating liquid before selecting parts. Mechanical seal arrangements depend on their intended pressure, temperature and fluid conditions. A damaged seal may be the part that leaks while vibration or unsuitable operation contributes to the failure. We therefore discuss related findings before presenting a seal change as the complete solution. The scope also accounts for access, compatible components and any associated alignment or reinstatement work required by that particular pump arrangement.',
-        '我们先确认液体从哪里泄出，再核对已装密封结构、泵型和工作介质，随后确定配件。机械密封的适用性与压力、温度、介质等条件相关。密封可以是直接漏水的部件，但振动或不适当工况也可能促成失效。因此，我们会把相关发现一起说明，不把换一个密封件直接描述为全部解决方案。范围还包括拆装空间、兼容件，以及该泵型所需的对中和恢复工作。'
+        '我们先确认液体从哪里泄出，再核对已装密封结构、泵型和工作介质，随后确定配件。机械密封的适用性与压力、温度、介质等条件相关。密封可以是直接漏水的部件，但振动或不适当工况也可能促成失效。因此，我们会把相关发现一起说明，不把换一个密封件直接描述为全部解决方案。我们也会考虑拆装空间、配件适配，以及该泵型所需的对中和恢复工作。'
       ]],
       [['We test the meaning of a low pressure reading','我们先验证低压差读数的含义'],[
         'A low differential pressure indication can reflect demand, speed control, measurement error or resistance in the connected circuit. We establish the sensing locations and compare the signal with an appropriate independent measurement where the scope allows. Available flow evidence and the relevant pump information provide context; a single gauge value is not a universal flow measurement. We also compare duty and standby behaviour without assuming the standby unit has identical condition. This reduces the chance of replacing a working pump while leaving a valve, sensor or control issue unresolved.',
@@ -186,31 +186,67 @@ export const plantArticleRevisions:readonly AdviceEditorialRevision[]=[
     ],[emis,fddPaper]),
   revision('ppm',
     ['We build maintenance agreements around the actual assets, operating duties and access arrangements. Clear tasks, operating checks and a useful defect record make the agreement easier to manage over time.','我们围绕真实设备、运行任务和进场条件制定维保协议，把工作项目、运行核验和缺陷记录写清，方便持续管理。'],[
-      [['We define the equipment and service boundaries','先把设备与服务边界列清'],[
-        'A useful agreement starts with an asset register that matches the site. We identify indoor and outdoor units, central plant, pumps, terminal equipment and the controls included in the proposed work. Shared equipment and tenant-owned equipment may have different responsibilities, so those boundaries are stated explicitly. We also note where access or asset information still needs confirmation. This prevents a broad phrase such as complete HVAC maintenance from concealing important exclusions, and gives the facilities team a practical basis for comparing quotations that otherwise appear similar.',
-        '实用的维保协议，应从与现场一致的设备台账开始。我们列明拟纳入的室内外机、中央主机、水泵、末端及控制系统。共用设备与租户自有设备可能由不同单位负责，边界需要明确；尚待确认的通道或资产资料也会注明。这样能避免“全面暖通维护”掩盖重要除外项目，并让设施团队比较看似相近的报价时，有真正对应设备和工作的依据。'
-      ]],
-      [['Tasks follow the equipment and its condition','维保项目结合机型与状态确定'],[
-        'We develop tasks from the applicable equipment information, operating hours, environment and observed condition. A roof-mounted unit, a hotel fan coil and a water-cooled chiller do not share one interchangeable checklist. Routine access and inspection work is distinguished from specialist testing, major cleaning or replacement parts. Frequencies are agreed around the assets and site duties rather than copied from a generic schedule. Where a finding changes the required work, we identify the additional scope before treating it as part of the normal visit.',
-        '我们结合对应设备资料、运行时长、环境和已观察状态制定项目。屋顶机、酒店风机盘管和水冷主机，不能共用一份可随意替换的清单。常规进场和检查，与专项测试、深度清洁或更换配件会分别说明；周期也围绕设备和现场任务约定，不照搬通用日程。现场发现使所需工作发生变化时，会先明确新增范围，不直接当作正常到访已经包含的项目。'
-      ]],
-      [['We include how the plant operates','保养也关注实际运行方式'],[
-        'Our maintenance planning considers operation as well as physical condition. Schedules, repeated alarms, unusual overrides and changes in the occupied areas can explain why apparently serviceable equipment performs poorly. We review the available records with the site team and identify the operating checks included in the agreement. Any adjustment still requires the appropriate authority and a defined verification scope. This keeps planned servicing connected with the building’s use while avoiding a promise that every control issue or optimisation project is automatically included in a routine maintenance fee.',
-        '维保计划不仅看外观和部件，也看设备怎样运行。时间表、反复报警、异常覆盖状态，以及使用区域的变化，都可能解释设备看似完好却表现不佳的原因。我们与现场团队查看现有记录，明确协议包含哪些运行核验。任何调整仍需相应授权和验证范围，使计划保养与楼宇实际使用相连，同时避免承诺所有控制问题或优化项目都自动包含在常规维保费用中。'
-      ]],
-      [['Visits are coordinated with access and shutdowns','到访安排衔接进场与停机条件'],[
-        'We plan work around tenant access, roof or plant-room entry and the equipment that must remain available. The agreement identifies booking responsibilities and the activities that need a separate isolation or shutdown arrangement. Where service access is obstructed, the resulting limitation is recorded rather than marking the inaccessible task as completed. We also distinguish ordinary visits from urgent fault attendance and agree the relevant communication route. These details help the site team organise the building and reduce misunderstandings about what can reasonably be accomplished during an allocated visit.',
-        '我们围绕租户进场、屋面或机房通道，以及必须保持可用的设备安排作业。协议会明确预约责任，说明哪些项目另需隔离或停机。检修位置被遮挡时，记录由此产生的限制，不把无法到达的项目标为完成。正常到访与紧急故障响应也会分开，并约定沟通路径。这些细节方便现场组织楼宇使用，减少双方对一次预留到访究竟能完成什么产生误解。'
-      ]],
-      [['Reports distinguish observations from approved work','报告区分发现、建议与已授权作业'],[
-        'The service record identifies the asset, work undertaken, relevant operating conditions and defects found. We distinguish an observation needing further investigation from a confirmed component fault and from a repair already approved. Priorities reflect the site’s equipment duties and the effect of a defect, not simply the order in which it was noticed. Photographs or readings are included where they explain the finding. A clear action record helps the facilities team follow outstanding items without mistaking an inspection report for evidence that all defects were repaired.',
-        '服务记录会对应设备、已完成项目、相关工况和发现的缺陷。需要继续调查的观察、已确认部件故障，以及已经授权的维修，会分别记录。优先级结合设备职责和缺陷影响确定，不只是按发现先后排列；照片或读数用于解释实际问题。清晰的待办记录便于设施团队跟进，也避免把一份检查报告误认为所有缺陷已经修复的证明。'
-      ]],
-      [['The programme is reviewed as the building changes','楼宇变化时复核维保计划'],[
-        'We use the accumulated asset and defect history to review whether the agreed programme remains suitable. Changes in occupancy, operating hours or plant configuration can affect access, wear and the operating checks that matter. Recurring faults may justify a separate investigation rather than another identical service visit. We discuss those findings and any proposed variation before changing the agreement. The objective is an understandable maintenance record that supports planning, with responsibilities and remaining work visible, rather than a fixed list that gradually stops reflecting the building it serves.',
-        '我们利用累积的设备和缺陷记录，复核约定计划是否仍然适合现场。人员使用、运行时段或机房配置变化，都可能影响进场、磨损和重要运行检查。反复故障也可能需要单独调查，而不是再做一次完全相同的保养。调整协议前，我们会说明这些发现及拟议变更，使维保记录真正支持计划安排，让责任和剩余工作持续可见，而不是一份逐渐脱离实际楼宇的固定清单。'
-      ]]
-    ],[omGuide,emis,commissioning]),
+  [
+    [
+      "Which equipment does the maintenance agreement cover?",
+      "维保合同包括哪些设备？"
+    ],
+    [
+      "The equipment list should match the site, including the indoor and outdoor units, central plant, pumps, terminals and controls covered by the agreement. Shared plant and tenant-owned equipment may be managed by different parties, so we identify who is responsible for each part. Missing asset information and unconfirmed access are noted. This makes quotes easier to compare and avoids a broad phrase such as complete HVAC maintenance hiding important exclusions.",
+      "设备清单应与现场一致，列明合同包含的室内外机、中央主机、水泵、末端和控制系统。共用设备与租户自有设备可能由不同单位管理，我们会说明各自负责哪些部分。尚缺的设备资料和未确认的检修通道也会注明。这样比较报价时有具体设备和项目可对照，也不会让“全面暖通维护”掩盖重要的除外事项。"
+    ]
+  ],
+  [
+    [
+      "Which tasks are included, and how often are visits needed?",
+      "保养做哪些项目，多久到访一次？"
+    ],
+    [
+      "A rooftop unit, hotel fan coil and water-cooled chiller need different maintenance tasks. We plan the work and frequency around equipment information, running hours, environment and observed condition. Routine inspection is distinguished from specialist testing, deeper cleaning and replacement parts. If a finding calls for additional work, it is discussed before being treated as included in a normal visit. A generic timetable alone does not explain what care the installed equipment needs.",
+      "屋顶机、酒店风机盘管和水冷主机，需要的保养项目不同。我们会结合设备资料、运行时长、环境和实际状况安排项目与周期，并分别说明例行检查、专项测试、深度清洁和替换配件。现场发现需要增加工作时，会先沟通，不直接当作普通到访已包含。单独一份通用日程表，并不能说明现场设备具体需要怎样维护。"
+    ]
+  ],
+  [
+    [
+      "Does maintenance include operating and control checks?",
+      "维保是否检查运行方式和控制？"
+    ],
+    [
+      "Physical condition is only part of maintenance. Operating schedules, repeated alarms, unusual overrides and changes in room use can help explain poor performance. We review available records with the site team and agree which operating checks are included. Control adjustments still need the appropriate authority and verification. Routine servicing does not automatically include every controls repair or optimisation project; those requirements need to be identified in the agreement.",
+      "保养除了看外观和部件，也需要了解设备怎样运行。运行时间表、反复报警、偏离正常程序的控制设置和房间用途变化，都可能与表现不佳有关。我们会与现场团队查看已有记录，商定包含哪些运行检查。调整控制仍需相应授权并复核效果；控制维修和系统优化不能一概视为例行保养已包含的工作，应在合同中说明。"
+    ]
+  ],
+  [
+    [
+      "How are access, shutdowns and urgent faults handled?",
+      "进场、停机和紧急故障怎样安排？"
+    ],
+    [
+      "The agreement should identify who books access, how roofs and plant rooms are reached, and which equipment must remain available. Tasks requiring isolation or shutdown need suitable arrangements. If access is blocked, the limitation is recorded rather than the task being marked complete. Routine visits and urgent fault attendance are distinguished, with an agreed contact route. These details help the building team plan around tenants and understand what can be completed during each visit.",
+      "合同应写明由谁预约进场、怎样到达屋顶和机房，以及哪些设备必须保持可用。需要隔离或停机的项目，应另行协调合适安排。检修位置受阻时，会记录限制，不把尚未检查的项目标为已完成。例行到访与紧急故障到场也会区分，并约定联系渠道，方便楼宇团队配合租户安排，了解每次到访能够完成哪些工作。"
+    ]
+  ],
+  [
+    [
+      "What should the service report tell you?",
+      "保养报告应让您看明白什么？"
+    ],
+    [
+      "A useful report links each finding to an asset and records the tasks completed, relevant operating conditions and defects found. It distinguishes an observation needing investigation, a confirmed fault and a repair already approved. Priorities reflect equipment duties and the effect of the defect. Photos or readings are included where they help explain a finding. Outstanding actions remain visible: receiving an inspection report is not evidence that every reported defect has been repaired.",
+      "报告应把发现的问题对应到具体设备，记录已完成项目、相关运行条件和缺陷，并区分待调查的现象、已确认故障和已授权的维修。处理优先级要结合设备用途及缺陷影响；照片或读数在有助于说明问题时附上。还需跟进的事项也会列清，让您知道完成了什么，而不是把收到检查报告误当成所有缺陷都已修复。"
+    ]
+  ],
+  [
+    [
+      "When should the maintenance plan be reviewed?",
+      "什么时候需要调整维保计划？"
+    ],
+    [
+      "Changes in occupancy, operating hours or plant configuration can alter access, wear and the checks that matter. We review the programme using the accumulated equipment and defect history. A recurring fault may need a separate investigation rather than another identical service visit. Findings and proposed changes are discussed before the agreement is varied, so the record continues to support planning and shows the responsibilities and work still outstanding.",
+      "人员使用、运行时段或机房配置变化，都可能影响检修安排、设备磨损和需要重点检查的项目。我们会结合累积的设备及缺陷记录复核计划。反复出现的故障，可能需要专门调查，而不是再做一次相同的保养。调整合同前会先说明发现和建议变更，让维保记录持续支持现场安排，并清楚列出后续工作及负责事项。"
+    ]
+  ]
+],[omGuide,emis,commissioning],["A commercial HVAC maintenance agreement should state which equipment is covered, the tasks and visit frequencies, access and shutdown arrangements, and the records provided after servicing. Repairs, replacement parts and urgent fault attendance need clear terms rather than being assumed to be included in every routine visit.","商业暖通维保合同应写清：保养哪些设备、做哪些项目、多久到访一次、怎样安排进场和停机，以及完成后提供哪些记录。维修、替换配件和紧急故障到场也需要单独说清，不能默认每次例行保养都已包含。"]),
   revision('chiller-planned-maintenance',
     ['We prepare chiller maintenance from the unit history, its water circuits and the building’s operating needs. Planned checks, shutdown work and restart verification are agreed as one coordinated scope.','我们结合主机记录、水路及楼宇使用安排维保，把运行检查、停机作业和复机核验作为一个协调范围确认。'],[
       [['The maintenance scope starts with the actual plant','维保范围从真实机房配置出发'],[

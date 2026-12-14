@@ -18,7 +18,7 @@ export const generalServiceContent: readonly ServiceContent[] = [
           },
           {
             title: ['Compatibility of customer-supplied equipment', '自购设备适配评估'],
-            text: ['For customer-supplied equipment, we check the indoor and outdoor model pairing, capacity, accessories and installation requirements. If a mounting kit, controller, drain arrangement or electrical provision needs extra work, we explain the impact on the installation scope and clarify who supplies it.', '如由您提供设备，我们会核对室内外机配套型号、容量、所需附件和安装要求。若支架、控制器、排水或电气配套需要增加工作，我们会说明对安装范围的影响，并确认由哪一方提供。']
+            text: ['For customer-supplied equipment, we check the indoor and outdoor model pairing, capacity, accessories and installation requirements. If a mounting kit, controller, drain arrangement or electrical provision needs extra work, we explain the extra work and agree who will supply the required items.', '如由您提供设备，我们会核对室内外机配套型号、容量、所需附件和安装要求。若支架、控制器、排水或电气配套需要增加工作，我们会说明需要增加哪些工作，以及所需物品由谁提供。']
           },
           {
             title: ['Maintenance clearances and access panels', '检修净空与检修口规划'],
@@ -149,7 +149,7 @@ export const generalServiceContent: readonly ServiceContent[] = [
           },
           {
             title: ['Circuit trips and equipment protection', '跳闸与设备保护动作'],
-            text: ['For a tripping unit, we identify the protective device and relate the event to the starting or running sequence. We assess relevant equipment-side faults and explain when the supply circuit or switchboard needs separate electrical investigation, so the work goes to the right scope.', '空调跳闸时，我们会核对动作的保护装置，以及故障发生在启动还是运行阶段。我们检查关联的设备侧故障，并说明何时需要针对供电回路或配电箱安排相应的电气检查。']
+            text: ['For a tripping unit, we identify the protective device and relate the event to the starting or running sequence. We assess relevant equipment-side faults and explain when the supply circuit or switchboard needs separate electrical investigation, so the appropriate electrical checks can be arranged.', '空调跳闸时，我们会核对动作的保护装置，以及故障发生在启动还是运行阶段。我们检查关联的设备侧故障，并说明何时需要针对供电回路或配电箱安排相应的电气检查。']
           }
         ],
         benefit: ['You get a repair recommendation tied to the observed fault and a clear explanation of any separate work the site requires.', '您得到的是与现场故障相对应的维修建议，也能了解现场是否还需要另行安排工作。'],
@@ -292,7 +292,7 @@ export const generalServiceContent: readonly ServiceContent[] = [
         work: [
           {
             title: ['Filter cleaning and coil inspection', '滤网清洁与盘管检查'],
-            text: ['We clean the accessible filters and inspect the indoor and outdoor coils and air paths. If heavy build-up requires deeper cleaning or disassembly, we explain the finding, the access needed and the extra scope before arranging that work.', '我们清洁可接触的滤网，并查看室内外盘管和气流路径。若污垢积聚较重，需要进一步拆洗，会先说明发现的问题、所需进场条件和额外范围，再安排相应工作。']
+            text: ['We clean the accessible filters and inspect the indoor and outdoor coils and air paths. If heavy build-up requires deeper cleaning or disassembly, we explain what we found, how we need to reach it and the extra work involved before arranging it.', '我们清洁可接触的滤网，并查看室内外盘管和气流路径。若污垢积聚较重，需要进一步拆洗，会先说明发现的问题、所需进场条件和额外范围，再安排相应工作。']
           },
           {
             title: ['Drainage, mounting and insulation condition', '排水、固定与外露保温状况'],
@@ -385,7 +385,7 @@ export const generalServiceContent: readonly ServiceContent[] = [
       }
     ],
     quote: {
-      title: ['What is included in the maintenance scope', '保养与维保报价包括什么'],
+      title: ['What your maintenance visit includes', '保养与维保报价包括什么'],
       text: ['We identify which units will be serviced, the tasks for each asset and how often visits are planned. We explain how deeper cleaning, replacement parts and corrective work are quoted when an assessment identifies them.', '我们列明保养设备、各设备的维护项目和计划频次。检查发现需要深度清洁、更换部件或纠正性维修时，会说明这些工作怎样报价。'],
       points: [
         ['Equipment covered, visit intervals and any particular access or shutdown requirements.', '涵盖设备、到访频次，以及适用的进场或停机条件。'],
@@ -615,8 +615,8 @@ export const generalServiceContent: readonly ServiceContent[] = [
             text: ['We record relevant temperatures, pressure, airflow or water flow, controller output and equipment status in the available operating conditions. We note the active zones, occupancy or demand where relevant so a later comparison uses evidence from a similar part of the operating cycle.', '我们在可用工况下记录相关温度、压力、风量或水流量、控制器输出和设备状态。也会注明开启分区、人员情况或实际需求，方便后续在运行周期的相近阶段对照。']
           },
           {
-            title: ['Adjustment scope and operating verification', '调试范围与运行核验'],
-            text: ['We define the systems and functions covered by the work, including relevant setpoints, scheduling, zone response or air and water balance checks. After making agreed adjustments, we watch how the equipment responds and verify applicable protections within the agreed conditions.', '我们明确调试涵盖的设备和功能，包括相关设定值、时段、分区响应或风水侧平衡核验。完成约定调整后，在约定工况下查看设备响应，并检查适用的保护功能。']
+            title: ['Adjustments and checks after the work', '调试范围与运行核验'],
+            text: ['We agree which systems and functions need attention, including relevant setpoints, scheduling, zone response or air and water balance checks. After making agreed adjustments, we watch how the equipment responds and verify applicable protections within the agreed conditions.', '我们明确调试涵盖的设备和功能，包括相关设定值、时段、分区响应或风水侧平衡核验。完成约定调整后，在约定工况下查看设备响应，并检查适用的保护功能。']
           },
           {
             title: ['Change records for the building team', '交付设施团队的调试记录'],

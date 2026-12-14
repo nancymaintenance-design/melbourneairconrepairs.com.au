@@ -40,8 +40,8 @@ export const faqItems: readonly FaqItem[] = [
     audiences: ['homeowner', 'property'],
     question: ['Can you install an air conditioner I have already purchased?', '机器已经买好了，可以只安排安装吗？'],
     answer: [
-      'We can quote for installation of a unit you already own once we check the matched indoor and outdoor models, included parts, site access and electrical supply. Send photos of both model labels and the proposed positions so we can confirm the scope.',
-      '可以提交单独安装的询价。请提供室内外机的型号照片、随附配件及计划安装位置。我们会核对机组是否配套、现场供电、冷凝水排放和施工条件，再确认安装范围。',
+      'Yes, if the indoor and outdoor units are a suitable match and the site conditions allow. We check the models, included parts, access and electrical supply before quoting. Photos of the model labels and proposed positions can help us assess the installation.',
+      '可以，前提是室内外机配套且现场具备安装条件。我们会核对型号、随附配件、供电、冷凝水排放和检修通道，再说明安装工作与报价。型号标签及计划机位的照片可以帮助我们评估。',
     ],
     tags: ['install only', 'customer supplied', '自购设备', 'installer'],
     guide: '/advice/split-system-installation-only/',
@@ -380,8 +380,8 @@ export const faqItems: readonly FaqItem[] = [
     audiences: ['homeowner', 'property', 'business'],
     question: ['Does ducted-system maintenance include zoning and return-air checks?', '风管空调保养会检查分区和回风吗？'],
     answer: [
-      'Yes. Discuss the return-air grille, filter, accessible ductwork, zone dampers and controller when agreeing on the service scope. Identify any rooms with weak airflow or uneven temperatures so we can focus the functional checks on those zones.',
-      '可以。商定保养范围时，可纳入回风格栅、滤网、可接近的风管、分区风阀及控制器。若有房间风量不足或温度偏差，请在预约时标明楼层和房间，便于现场核对各分区的运行。',
+      'Yes. We can include the return-air grille, filter, accessible ductwork, zone dampers and controller in the agreed service. Tell us which rooms have weak airflow or uneven temperatures so we can check those zones.',
+      '可以。我们可以在约定保养项目中检查回风格栅、滤网、能够接近的风管、分区风阀和控制器。若有房间风量不足或温度不均，请告诉我们楼层和房间，方便重点检查这些分区。',
     ],
     tags: ['ducted service', 'return air filter', 'zone damper', 'airflow'],
     guide: '/advice/zoning/',
@@ -408,10 +408,10 @@ export const faqItems: readonly FaqItem[] = [
     id: 'commercial-maintenance-agreement',
     category: 'maintenance',
     audiences: ['business', 'property', 'facility'],
-    question: ['What information helps scope a commercial HVAC maintenance agreement?', '商业 HVAC 维保合同通常需要提供哪些资料？'],
+    question: ['What information helps you plan a commercial HVAC maintenance agreement?', '商业 HVAC 维保合同通常需要提供哪些资料？'],
     answer: [
       'Send your asset register, operating hours, preferred service windows and reporting requirements. For multi-site agreements, include the site list and the systems critical at each site. Tell us how to access roofs or plant rooms and who handles approvals.',
-      '可提供设备台账、营业时间、允许进场或停机的时段，以及维保报告要求。若涉及多个站点，请列出各站点和关键设备，并注明屋顶或机房通道及现场审批联系人，方便我们核定维保范围。',
+      '可提供设备台账、营业时间、允许进场或停机的时段，以及维保报告要求。若涉及多个站点，请列出各站点和关键设备，并注明屋顶或机房通道及现场审批联系人，方便我们安排设备保养、进场和报告。',
     ],
     tags: ['maintenance agreement', 'asset register', 'service reports', 'multi-site'],
     guide: '/advice/ppm/',
@@ -482,7 +482,7 @@ export const faqItems: readonly FaqItem[] = [
     audiences: ['business', 'property', 'facility'],
     question: ['Why is one office area too warm while the rest of the building is comfortable?', '为什么整栋楼正常，只有一个办公室区域一直偏热？'],
     answer: [
-      'A local hot spot can come from weak airflow, a damper or valve, a sensor reading or changed occupancy and heat loads. Note which room is warm, when it happens, and whether air still comes out of its outlets. That helps us scope a local investigation.',
+      'A local hot spot can come from weak airflow, a damper or valve, a sensor reading or changed occupancy and heat loads. Note which room is warm, when it happens, and whether air still comes out of its outlets. That helps us focus the investigation on the affected room.',
       '只有一个办公区偏热，可能与该区风量不足、风阀或水阀、传感器读数，或人员与设备热负荷变化有关。请记录具体位置、发生时段和风口是否仍有送风，便于安排针对性排查。',
     ],
     tags: ['office too hot', 'FCU', 'zone', 'control valve'],

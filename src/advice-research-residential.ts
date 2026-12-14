@@ -62,32 +62,69 @@ export const residentialArticleRevisions:readonly AdviceEditorialRevision[]=[
   {
     slug:'dripping',
     excerpt:['We trace indoor water marks through the tray, drain and pipe insulation, then assess airflow and icing where needed. The repair scope follows the confirmed cause and the access available in the property.','我们沿水迹、接水盘、排水管和配管保温追查原因，并按需要复核风量与结冰情况。维修方案同时考虑已确认的故障和物业内的检修条件。'],
+    opening:["Indoor water leaks can come from a blocked drain, a damaged tray or connection, insulation problems or melting ice. Where the water first appears and when it starts help distinguish these causes. Clearing a sound, blocked drain may be enough; damaged parts or icing need further checks.","壁挂机室内滴水，可能与排水堵塞、接水盘或接头损坏、保温问题，以及盘管化冰有关。先看水从哪里出现、什么时候开始滴，有助于判断原因。管线完好而只是堵塞时，疏通可能就够了；部件损坏或结冰则需要进一步检查。"],
     sections:[
-      section(['We trace where the water first appears','我们先追查水迹的来源'],[
-        'We establish whether water starts at the louvre, behind the casing or beside the wall penetration, and relate it to the operating mode and time in service. Those locations lead to different checks: a tray overflowing, a leaking connection, moisture forming on insulation or water entering from outside. We also distinguish normal outdoor drain discharge from an indoor leak. Before opening the unit, we consider protection of the room and whether water has affected adjacent finishes or electrical equipment, so access and any isolation can be planned appropriately.',
-        '我们先核对水迹最早出现在出风口、机身背面，还是穿墙孔附近，再与运行模式和漏水出现时间对照。这些位置分别指向接水盘溢流、接头漏水、保温表面结露或外部进水等不同检查方向。制冷时水从指定室外排水口排出，与室内漏水需要分开判断。开盖前，我们还会考虑家具和饰面的保护，核对邻近电气设备是否受到影响，并据此安排检修通道及必要的隔离工作。'
-      ]),
-      section(['We follow the complete condensate route','我们核对整条冷凝水路径'],[
-        'Our drainage inspection follows water from the collection tray to its intended outlet. A restriction at one accessible end does not tell us whether the concealed section has an adverse fall, a sag or a loose joint. Where a condensate pump is fitted, we assess the collector position, water-level control, discharge route and pump requirements together. Repeated starts are considered alongside how water collects and leaves the assembly, rather than taken as proof of a failed motor. We compare the arrangement with the relevant equipment instructions before defining the cleaning, pipework or component repair required.',
-        '排水检查会从接水盘一直追查到指定出口。即使某个可达位置有堵塞，也不能据此排除隐藏管段的反坡、下垂或接头松动。装有冷凝水泵时，我们会一起核对集水装置的位置、水位控制、排放路线与水泵适用要求。反复启停需要结合水如何汇入和排出判断，不能单凭这一现象认定电机损坏。我们会对照实际布置及对应设备要求，再明确需要清理排水、调整管线还是维修部件。'
-      ]),
-      section(['Drainage and icing need different evidence','排水受阻与盘管结冰分别确认'],[
-        'A leak that appears as ice melts needs a broader assessment than a blocked drain alone. We consider filter and coil condition, fan response and the available airflow before attributing icing to the refrigerant circuit. Operating conditions and model behaviour matter, particularly with variable-capacity equipment. We do not treat a single cold pipe or a brief temperature reading as a complete diagnosis. If further circuit investigation is justified, we explain the findings and scope separately from the drainage work, avoiding an unnecessary part or refrigerant recommendation.',
-        '如果漏水集中出现在化冰时，检查范围就不能只停留在排水管。我们会先核对滤网、盘管、风机响应及可用风量，再判断是否有依据继续检查冷媒回路。变频设备的运行工况和对应机型特征尤其重要，单个管段偏冷或短时间的温度读数，不能代替完整诊断。如确需进一步检查回路，我们会把发现的问题与排水作业分别说明，避免在原因尚未确认时便提出换件或补充冷媒的建议。'
-      ]),
-      section(['We define cleaning and repair separately','清理与部件维修有明确边界'],[
-        'Clearing debris may be sufficient when the drain is sound and the obstruction is the verified cause. A split tray, a damaged connection, deteriorated insulation or a pump fault needs a different repair proposal. We assess whether the affected component can be reached without damaging the casing or finishes and identify any concealed section that remains unverified. Cleaning is quoted for the accessible components and agreed level of dismantling. A deeper strip-down, replacement part or opening into a wall or ceiling is described as a separate scope before work proceeds.',
-        '当管线本身完好、且堵塞已被确认为原因时，清理可能就是所需工作；接水盘开裂、接头损坏、保温失效或水泵故障，则需要不同的维修方案。我们会评估能否在保护外壳和饰面的前提下接近故障部件，并列明仍无法核实的隐藏管段。清洁报价会说明可达部件与约定拆解程度。更深层拆洗、配件更换，或对墙面、吊顶开口，会在施工前作为独立工作范围与使用方确认。'
-      ]),
-      section(['We plan access around the occupied room','结合在用房间安排进场与施工'],[
-        'A bedroom wall unit, an apartment above another tenancy and an indoor head beside fitted cabinetry present different access and protection needs. We agree how the work area will be reached, which furniture or finishes need protection and where water from testing can discharge. Where a drain passes through shared or concealed space, we clarify the boundary of our work and any additional trade involvement. The quotation distinguishes diagnosis, confirmed repair, replacement components and reinstatement assumptions, allowing the customer to understand the likely disruption before a visit is booked.',
-        '卧室壁挂机、公寓内机，以及紧邻定制柜体的设备，所需通道和保护措施并不一样。我们会确认作业区如何到达、哪些家具和饰面需要保护，以及测试排水的接纳位置。排水管经过共用或隐藏空间时，还会说明我们的作业边界，以及是否需要其他工种配合。报价中会区分诊断、已确认维修、替换部件及饰面恢复的适用条件，让客户在确定上门安排前，了解工作范围与可能影响。'
-      ]),
-      section(['We verify discharge and record the result','复核排水并留下可追溯记录'],[
-        'After the agreed repair, we verify discharge at the intended outlet and revisit the original leak points during the operating conditions available on site. We check that covers and insulation disturbed by the work are restored appropriately. A short visit cannot reproduce every extended humid-day condition, so the record states what was tested and any remaining limitation. We also identify the accessible service points and recommend a maintenance scope related to the findings, helping a later visit distinguish a recurring drainage defect from a separate airflow or operating issue.',
-        '完成约定维修后，我们会确认水流到指定出口，并在现场可实现的运行条件下复查原有漏水点，同时核对拆动过的外壳和保温是否妥善恢复。较短的上门时段未必能复现持续高湿天气下的所有情况，因此记录会明确测试内容与尚存限制。我们也会标注可达的维护位置，按实际发现提出后续保养范围，使下次检修能够分清是原排水问题反复，还是新的风量或运行异常。'
-      ])
-    ],sources:[leakCauses,drainInstallation,pumpDiscussion]
+  {
+    "heading": [
+      "Where does the water first appear?",
+      "水最先从哪里滴出来？"
+    ],
+    "copy": [
+      "Water at the louvre, behind the casing or beside the wall penetration can point to different causes. Tray overflow, a leaking connection, condensation on insulation and water entering from outside need different checks. We relate the first wet spot to the operating mode and time in service. Water flowing from the intended outdoor drain during cooling is normal discharge. Before opening the unit, we also check whether nearby finishes or electrical equipment have been affected and plan any necessary protection and isolation.",
+      "出风口、机身背后或穿墙孔附近先出现水迹，检查方向并不相同，可能涉及接水盘溢流、接头漏水、保温表面结露或外部进水。我们会结合运行模式和滴水出现的时间判断。制冷时，水从指定室外排水口排出属于正常排水。开盖前，还会核对邻近饰面和电气设备是否受影响，并安排必要的保护和隔离。"
+    ]
+  },
+  {
+    "heading": [
+      "Can a clear outlet still hide a drainage fault?",
+      "排水口通畅，里面还可能有问题吗？"
+    ],
+    "copy": [
+      "A clear section at the outlet does not rule out a sag, adverse fall or loose joint in a concealed drain. We follow the condensate route from the tray to the intended outlet, as access allows. If a pump is fitted, its collector, water-level control and discharge route need to be assessed together against the equipment instructions. Repeated pump starts alone do not prove a failed motor; how water collects and leaves the assembly matters too.",
+      "排水口附近某段通畅，并不能排除隐藏管段的下垂、反坡或接头松动。我们会在能够检修的位置，从接水盘沿排水路线追查到指定出口。装有冷凝水泵时，要按设备要求一起核对集水装置、水位控制和排放路线。水泵反复启停，也不能单凭这一现象判断电机损坏，还要看水怎样汇入和排出。"
+    ]
+  },
+  {
+    "heading": [
+      "What if the leak appears as ice melts?",
+      "化冰时滴水，要检查哪些地方？"
+    ],
+    "copy": [
+      "A leak that starts as ice melts needs more than a drain check. Restricted airflow, filter or coil condition and fan response must be considered before blaming the refrigerant circuit. We interpret readings against the installed model and operating conditions, particularly on variable-capacity equipment. One cold pipe or a brief temperature reading is not a complete diagnosis. Further circuit work follows the evidence, rather than an assumption that every iced coil needs refrigerant added.",
+      "如果滴水集中出现在化冰时，就需要同时检查风量、滤网、盘管和风机响应，不能只查排水管，也不能直接认定是冷媒问题。我们会按已装机型和当时运行条件解释读数，变频设备尤其需要考虑输出变化。单个管段偏冷或短时间的温度读数，不能代替完整诊断；是否进一步检查冷媒回路，要看实际证据。"
+    ]
+  },
+  {
+    "heading": [
+      "When is cleaning enough, and when are repairs needed?",
+      "什么时候只需清理，什么时候需要维修？"
+    ],
+    "copy": [
+      "Clearing debris may resolve a verified blockage if the drain itself is sound. A cracked tray, damaged connection, failed insulation or pump fault needs the appropriate repair instead. We assess access to the affected component and note any concealed section that cannot be verified. Cleaning covers the accessible components and agreed dismantling; deeper strip-down work, replacement parts or openings through finishes are discussed before proceeding.",
+      "管线本身完好、且已确认只是堵塞时，清理杂物可能就能解决。接水盘开裂、接头损坏、保温失效或水泵故障，则需要针对部件维修。我们会检查能否接近故障位置，并说明哪些隐藏管段尚无法核实。清洁包含哪些部件、需要拆到哪一步，会事先说清；深度拆洗、换件或墙面及吊顶开口，也会先与您商量。"
+    ]
+  },
+  {
+    "heading": [
+      "What affects access and the repair quote?",
+      "检修位置会怎样影响维修和报价？"
+    ],
+    "copy": [
+      "A bedroom wall unit, an apartment above another tenancy and a unit beside fitted cabinetry need different access and protection arrangements. The quote identifies diagnosis, the confirmed repair, parts and any opening or reinstatement work. We agree how furniture and finishes will be protected and where test water can discharge. If the drain crosses shared or concealed space, we explain which sections we can work on and whether another trade needs to be involved.",
+      "卧室壁挂机、位于其他租户上方的公寓内机，以及紧邻固定柜体的设备，所需通道和保护措施不同。报价会说明诊断、已确认的维修、配件，以及是否涉及开口和饰面恢复。我们会与您商定家具和饰面的保护、试机排水流向哪里。管线经过共用或隐藏空间时，也会说明哪些管段由我们处理、是否需要其他工种配合。"
+    ]
+  },
+  {
+    "heading": [
+      "How is the drainage checked after repair?",
+      "修好后怎样确认排水正常？"
+    ],
+    "copy": [
+      "We check discharge at the intended outlet and revisit the original leak points while the unit runs under the conditions available on site. Covers and insulation disturbed by the work are checked too. A short visit may not reproduce a fault that only appears after a long humid-day run, so the record states what was tested and any follow-up needed. Maintenance advice follows the findings, helping distinguish a recurring drain defect from a separate airflow or operating problem.",
+      "维修后，我们会在现场能够实现的运行条件下，确认水流到指定出口，并复查原有漏水点，以及拆动过的外壳和保温。只在持续高湿或长时间运行后出现的故障，未必能在较短的上门时段复现，因此记录会说明完成了哪些测试、是否还需跟进。后续保养建议也会依据实际发现，便于区分原排水问题反复，还是另有风量或运行异常。"
+    ]
+  }
+],sources:[leakCauses,drainInstallation,pumpDiscussion]
   },
   {
     slug:'control-board-replacement-checks',
@@ -122,32 +159,69 @@ export const residentialArticleRevisions:readonly AdviceEditorialRevision[]=[
   {
     slug:'split-system-not-cooling',
     excerpt:['We compare airflow, sensing, outdoor response and circuit behaviour before deciding why a split system has lost cooling. Any repair proposal follows the evidence available for that model and the conditions on site.','我们先对照风量、温度感应、室外机响应与回路表现，再判断分体机失冷原因，并以对应机型和现场工况下的证据确定维修范围。'],
+    opening:["A split system can blow air without cooling because of airflow restrictions, a control or sensor problem, the outdoor unit’s response or a refrigerant-circuit fault. Weak cooling alone does not prove low refrigerant. The useful first distinction is whether air delivery is weak or the air is flowing normally but not becoming cool.","分体机有风却不冷，可能涉及气流受阻、控制或传感器问题、室外机响应，以及冷媒回路故障。制冷偏弱本身不能证明缺冷媒。首先要分清是风量不足，还是风量正常但空气没有变凉，再结合设备响应查原因。"],
     sections:[
-      section(['We establish the cooling demand and response','先核对制冷需求与设备响应'],[
-        'Our assessment begins with the operating mode, control demand and the way the indoor and outdoor units respond during the visit. A fan running in the room does not establish that the system is producing cooling, while a short pause or changing output can be part of normal control behaviour. We relate the complaint to room conditions, recent operation and any available fault history. This gives the subsequent tests a defined context and helps distinguish a loss of capacity from a control condition that is preventing the expected operation.',
-        '检查会从运行模式、控制需求，以及到场时室内外机的响应开始。室内有风，并不能证明系统正在有效制冷；短暂停顿或输出变化，也可能属于设备正常控制过程。我们会把报修现象与室温、近期运行情况及可用故障记录联系起来，为后续测量建立明确工况。这样能够区分设备确实失去制冷能力，还是某项控制条件使它没有按使用方预期运行，避免尚未判断便直接提出补充冷媒。'
-      ]),
-      section(['We assess the air path before the circuit','先看空气侧，再解释回路数据'],[
-        'We inspect the accessible filter, coil and fan condition and assess the delivery and return path. A restriction can change both comfort and the way the coil operates, so a temperature comparison without airflow context is incomplete. We relate the fan response and available airflow evidence to the room demand before deciding whether the refrigerant circuit needs further investigation. Weak cooling alone does not establish low refrigerant charge. The measurements are interpreted against the installed model, its operating mode and the load it is serving, so the proposed work addresses the supported cause.',
-        '我们会检查可达的滤网、盘管和风机状态，同时评估送风与回风路径。气流受限既影响舒适度，也会改变盘管运行，因此脱离风量背景的温度比较并不完整。我们会把风机响应、可取得的风量证据与房间需求联系起来，再确定是否需要继续检查冷媒回路。制冷偏弱本身不能证明冷媒不足。测量会结合已装型号、运行模式及当时负荷解释，让后续工作针对有证据支持的原因。'
-      ]),
-      section(['We compare sensors, commands and outdoor operation','对照传感器、指令和室外机运行'],[
-        'If delivery is reasonable but cooling remains weak, we compare the sensed temperature and control request with the outdoor unit’s actual response. Sensor location, communication and protection events can all influence output. We also consider outdoor air access and coil condition, particularly when a unit runs poorly during hot weather. An alarm is used to locate the relevant diagnostic branch, rather than as an automatic instruction to change a board or compressor. Findings that depend on a condition unavailable during the visit are recorded as limitations, not represented as a confirmed failure.',
-        '风量大致正常而制冷仍弱时，我们会把温度感应和制冷请求与室外机实际响应对照。传感器位置、通讯及保护事件都可能影响输出；炎热天气表现不佳时，也会考虑室外通风和盘管状态。报警用于引导对应诊断方向，并不自动意味着要更换电控板或压缩机。某项判断依赖到场时无法实现的条件，我们会如实说明限制，不把尚未复现的情况写成已经确认的故障。'
-      ]),
-      section(['Circuit work follows a justified diagnosis','有依据后再确定冷媒回路作业'],[
-        'Where the evidence warrants refrigerant-circuit investigation, we use the applicable service information and suitable operating conditions. A suspected charge problem requires consideration of the leak source, condition of the affected component and whether the rest of the system remains serviceable. We explain the distinction between diagnostic work and the proposed repair before extending the scope. Refrigerant work is arranged under the applicable responsibilities and is not presented as a routine top-up that replaces finding the reason for the loss of cooling.',
-        '当现有证据支持继续检查冷媒回路时，我们会依据适用维修资料，在适合判断的工况下展开核查。怀疑冷媒量异常，还需要考虑泄漏来源、受影响部件状态，以及其余系统是否具备继续使用条件。扩大作业范围前，我们会说明诊断与拟定维修之间的区别。冷媒作业按适用责任安排，不会把补充冷媒当作例行处理，更不会以此代替寻找失冷原因所需的检查。'
-      ]),
-      section(['We quote the confirmed fault and site access','报价对应故障，也对应现场通道'],[
-        'A sensor replacement at an accessible indoor unit is different from a concealed pipe repair or work at an elevated outdoor position. We allow for the actual access route, protection of finishes, the matched part and any further testing needed after the repair. If a major component is affected, the proposal also considers the paired unit’s condition and the practicality of a changeover. We separate confirmed tasks from provisional items so the customer can assess the recommendation without assuming the first diagnostic visit includes every possible repair.',
-        '可达室内机的传感器更换，与隐藏配管维修或高位室外机作业，所需安排明显不同。我们会把进场路径、饰面保护、匹配配件，以及维修后还需完成的核验纳入报价。涉及较大部件时，也会考虑配对机组状态与换新的实施条件。已确认项目与暂定事项会分别列出，让客户能够理解建议的依据，而不会误以为首次诊断上门已经包含所有可能出现的维修。'
-      ]),
-      section(['We verify cooling under the available load','在可实现负荷下核验制冷效果'],[
-        'At completion we revisit the original complaint through airflow, control response and cooling behaviour under the conditions available on site. We record the work, relevant readings and any retained limitation rather than relying only on a brief feeling of cold air at the outlet. When a defect developed over a long run period, we distinguish the checks completed during the visit from any agreed follow-up. Maintenance recommendations then address the actual findings, such as restricted air paths or drainage condition, instead of implying that cleaning alone cures every future cooling problem.',
-        '完工时，我们会在现场可实现的条件下，从风量、控制响应和制冷表现重新核对原报修问题。记录会说明所做工作、相关读数及沿用条件，而不是仅凭风口短暂变凉便认定所有问题已经解决。故障若在长时间运行后才出现，会区分到场完成的核验与另行约定的跟踪。后续维护建议也会围绕实际发现，例如气流受限或排水状态，不会暗示清洗能够解决今后所有制冷故障。'
-      ])
-    ],sources:[faultResearch,maintenanceGuide,commissioningGuide]
+  {
+    "heading": [
+      "Is the unit being asked to cool?",
+      "设备是否收到制冷请求？"
+    ],
+    "copy": [
+      "Indoor fan operation does not by itself show that the system is producing cooling. We check the operating mode, room conditions, control demand and indoor and outdoor responses, together with recent operation and available fault history. A short pause or changing output can be normal control behaviour. These checks help distinguish a loss of cooling capacity from a control condition preventing the expected operation, before any repair or refrigerant work is proposed.",
+      "室内风机在转，并不等于系统正在有效制冷。我们会一起核对运行模式、室内情况、控制需求、室内外机响应，以及近期运行和可用的故障记录。短暂停顿或输出变化，也可能是正常控制过程。先分清设备确实失去制冷能力，还是某项控制条件阻止了预期运行，再判断下一步检查和维修。"
+    ]
+  },
+  {
+    "heading": [
+      "Is airflow weak, or is the air not cool?",
+      "是风量不足，还是送风不凉？"
+    ],
+    "copy": [
+      "Filters, coils, fan condition and the supply and return paths affect both room comfort and coil operation. A temperature comparison without airflow context can be misleading. We inspect accessible components and compare air delivery with the room demand before investigating the refrigerant circuit. Readings need to be interpreted for the installed model, its mode and the load it is serving. Poor cooling alone is not evidence that refrigerant should be added.",
+      "滤网、盘管、风机和送回风路径，既影响房间舒适度，也影响盘管怎样运行。脱离风量情况只比较温度，容易误判。我们会先检查能够接近的部件，把实际送风与房间需求对照，再判断是否需要继续查冷媒回路。读数需要结合机型、运行模式和当时负荷解释，不能只因不够凉就提出补充冷媒。"
+    ]
+  },
+  {
+    "heading": [
+      "How do controls and the outdoor unit respond?",
+      "控制和室外机的响应是否一致？"
+    ],
+    "copy": [
+      "When airflow is reasonable but cooling remains weak, we compare the sensed temperature and cooling request with the outdoor unit’s response. Sensor location, communication and protection events can affect output. Outdoor airflow and coil condition also matter, especially during hot weather. An alarm helps identify the relevant diagnostic checks; it is not an automatic instruction to replace a board or compressor. Conditions that cannot be reproduced are recorded as limitations rather than confirmed failures.",
+      "风量大致正常而制冷仍弱时，我们会对照温度感应、制冷请求和室外机实际响应。传感器位置、通讯和保护事件都可能影响输出；炎热天气下，还需要考虑室外通风和盘管状态。报警是查找故障的线索，并不自动意味着电控板或压缩机必须更换。到场时无法复现的条件，会如实记录，不写成已确认的故障。"
+    ]
+  },
+  {
+    "heading": [
+      "When does the refrigerant circuit need investigation?",
+      "什么情况下需要检查冷媒回路？"
+    ],
+    "copy": [
+      "Refrigerant-circuit checks are justified when the earlier findings point in that direction. We use the applicable service information and suitable operating conditions to assess a suspected charge problem, including the leak source, affected component and condition of the remaining system. Refrigerant work follows the applicable professional work arrangements. Finding why cooling was lost comes before proposing a top-up; diagnostic work and any subsequent repair are explained separately.",
+      "前面的检查有证据指向冷媒回路时，才需要沿这个方向继续核查。我们会依据对应维修资料，在适合判断的运行条件下检查疑似冷媒量异常，包括泄漏来源、受影响部件和其余系统状况。冷媒作业按适用的专业作业要求安排；先查明为什么失冷，再决定怎样维修，不以例行补充冷媒代替诊断。"
+    ]
+  },
+  {
+    "heading": [
+      "What determines the repair or replacement proposal?",
+      "维修方案和报价取决于什么？"
+    ],
+    "copy": [
+      "The confirmed fault, access and parts needed determine the proposal. Replacing an accessible sensor differs from repairing concealed pipework or working on an elevated outdoor unit. We include the relevant protection, matched parts and checks after repair, and separate confirmed tasks from provisional items. If a major component has failed, the paired unit’s condition and the practicality of replacement also matter. A diagnostic visit should not be assumed to include every possible repair.",
+      "方案会结合已查明的故障、检修位置和所需配件。能直接接近的传感器更换，与隐藏管线维修或高位室外机作业，安排并不相同。报价会说明现场保护、匹配配件和维修后检查，并区分已确认项目与暂定事项。涉及重大部件故障时，也会考虑配对机组状态和换新的实施条件，方便您比较；首次诊断上门不等于包含所有可能的维修。"
+    ]
+  },
+  {
+    "heading": [
+      "How is cooling verified after the work?",
+      "完工后怎样复核制冷效果？"
+    ],
+    "copy": [
+      "We revisit the complaint through airflow, control response and cooling performance under the load available on site. A brief feeling of cold air at the outlet is not enough on its own. The record identifies the work, relevant readings and remaining limitations. If the fault only develops after a long run, we distinguish checks completed during the visit from any agreed follow-up. Maintenance advice addresses the findings without suggesting that cleaning prevents every future cooling fault.",
+      "完工后，我们会结合现场可实现的负荷，复核风量、控制响应和制冷表现，而不只凭风口短暂变凉就结束判断。记录会注明所做工作、相关读数和仍存在的限制。只在长时间运行后出现的故障，会区分本次已完成的检查与后续跟进。保养建议针对实际发现，不会暗示清洗能够预防今后的所有制冷故障。"
+    ]
+  }
+],sources:[faultResearch,maintenanceGuide,commissioningGuide]
   },
   {
     slug:'one-room',

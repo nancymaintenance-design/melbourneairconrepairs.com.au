@@ -47,8 +47,8 @@ export const residentialServiceContent: ServiceContent = {
         }
       ],
       benefit:[
-        'You get a repair or installation scope tied to the actual fault, mounting conditions and future service access.',
-        '维修或安装范围会写明故障点、固定条件和今后的检修方式，方便您比较方案。'
+        'We plan your repair or installation around the actual fault, mounting conditions and future service access.',
+        '我们结合故障点、安装固定条件和今后的检修方式安排维修或安装，方便您比较方案。'
       ],
       keywordIds:['R01','R02','R03','R04','R05','R06','R07','R08','R09','R10','R11','R12'],
       related:[
@@ -256,7 +256,7 @@ export const residentialServiceContent: ServiceContent = {
     title:['Residential air conditioning quotes','住宅空调报价'],
     text:[
       'We quote supply and installation, installation of customer-supplied equipment, fault diagnosis, maintenance and changeovers. Send the suburb, property type, room use and model details if available. A final scope depends on site access, the agreed equipment and what we can verify about existing fittings.',
-      '我们提供供货安装、自购设备安装、故障诊断、保养和换新报价。请提供所在区、物业类型、房间用途和已知设备型号。最终范围按进场条件、约定设备及可核验的原有设施确认。'
+      '我们提供供货安装、自购设备安装、故障诊断、保养和换新报价。请提供所在区、物业类型、房间用途和已知设备型号。我们会结合检修通道、选定设备和原有设施的实际状况，说明具体要做哪些工作。'
     ],
     points:[
       ['For houses and upstairs rooms, we review mounting, pipe routes, roof access, electrical work and protection of floors, walls and furniture.','独立屋及楼上房间，我们核对固定方式、配管、屋顶通道、用电作业及地面、墙面与家具保护。'],

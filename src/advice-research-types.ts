@@ -10,6 +10,8 @@ export interface AdviceTechnicalSource {
 export type AdviceSource=Pick<AdviceTechnicalSource,'label'|'url'> & Partial<Pick<AdviceTechnicalSource,'kind'|'supports'>>;
 
 export interface AdviceEditorialRevision {
+  /** Visible article lead; metadata and discovery summaries remain independent. */
+  opening?:Text;
   slug:string;
   excerpt:Text;
   sections:readonly {heading:Text;copy:Text}[];

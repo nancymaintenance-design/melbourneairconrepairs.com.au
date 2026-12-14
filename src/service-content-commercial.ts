@@ -13,8 +13,8 @@ export const commercialServiceContent: ServiceContent = {
       id:'commercial-projects',
       title:['Commercial fit-outs, large spaces and breakdowns','商业装修、大空间选型与故障报修'],
       intro:[
-        'We plan commercial air conditioning for Melbourne offices, retail tenancies and showrooms, including fit-outs that change the layout or hours of use. We establish which spaces the existing system serves and who manages shared equipment before setting the scope.',
-        '我们为墨尔本办公室、零售商铺和展厅评估商业空调方案，也承接改变空间布局或使用时段的装修项目。我们先确认现有系统服务哪些区域、共用设备由谁管理，再确定工作范围。'
+        'We plan commercial air conditioning for Melbourne offices, retail tenancies and showrooms, including fit-outs that change the layout or hours of use. We establish which spaces the existing system serves and who manages shared equipment so we can plan the work with the right building contact.',
+        '我们为墨尔本办公室、零售商铺和展厅提供商业空调服务，也承接改变空间布局或使用时段的装修项目。我们先确认现有系统服务哪些区域、共用设备由谁管理，再与相应负责人安排工作。'
       ],
       work:[
         {title:['Capacity assessment for large spaces','大空间冷暖负荷与容量评估'],text:[
