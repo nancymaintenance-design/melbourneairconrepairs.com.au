@@ -6,7 +6,6 @@ import type { AdviceArticle, AdviceCluster } from './advice-data.ts';
 import { adviceReadingTime, adviceSeries, adviceSeriesPath } from './advice-detail.ts';
 import { faqForGuide } from './faq-data.ts';
 import type { Page } from './pages.ts';
-import { equipmentDetailPath } from './service-destinations.ts';
 
 const hubPath = '/advice/';
 const adviceHeroImage = 'advice-professional-hero';
@@ -67,24 +66,12 @@ function topicNav(locale: Locale, active?: AdviceCluster) {
   </ul></div></nav>`;
 }
 
-function feature(article: AdviceArticle, locale: Locale) {
-  const picks = ['split-system-not-cooling','repair-replace','split-system-installation-only'].map(findArticle);
-  const title: Text = ['Wall split water leaks and condensate drainage faults','壁挂式空调滴水原因与排水故障分析'];
-  const summary: Text = ['We first identify where the water appears, then check the filter, evaporator coil, drain tray, condensate line and installation fall. This guide explains when cleaning may help and when we need to inspect or repair the drain.','先分清水从哪里出现，再检查过滤网、蒸发器、排水盘、冷凝水管和安装坡度。文章说明哪些现象适合清洗、哪些需要排水维修，以及什么时候应安排现场诊断。'];
-  return `<section class="insights-feature insights-section" id="featured" data-nav-tone="light" aria-labelledby="insights-feature-title"><div class="wrap insights-feature-grid">
-    <div class="insights-feature-visual">${photo(article,locale)}</div><div class="insights-feature-copy">
-      <p class="eyebrow">${value(['Featured guide','本期重点指南'],locale)}</p><h2 class="display" id="insights-feature-title">${value(title,locale)}</h2>
-      <p class="insights-lead">${value(summary,locale)}</p><ul class="insights-feature-meta"><li>${value(['Residential HVAC','住宅空调'],locale)}</li><li>${value(['Diagnosis and repairs','维修诊断'],locale)}</li><li>${escape(adviceReadingTime(article,locale))}</li><li>${value(['Updated','更新'],locale)} <time datetime="${article.updatedAt}">${article.updatedAt.slice(0,7)}</time></li></ul>
-      <div class="insights-feature-links"><a class="insights-text-link insights-link-accent" href="${route(articlePath(article),locale)}">${value(['Read the full guide','阅读完整指南'],locale)} <span aria-hidden="true">↗</span></a>
-      <a class="insights-text-link" href="${route(equipmentDetailPath('wall-split'),locale)}">${value(['See wall split repair services','查看壁挂机维修服务'],locale)} <span aria-hidden="true">→</span></a></div>
-      <div class="insights-related-picks"><h3>${value(['Continue reading','继续阅读'],locale)}</h3><ul>${picks.map(item=>`<li>${link(item.title,articlePath(item),locale)}</li>`).join('')}</ul></div>
-    </div>
-  </div></section>`;
-}
-
 function readingPaths(locale: Locale) {
+  const illustration = 'home-hero-hvac';
+  const [width,height] = articleImageSizes[illustration];
   return `<section class="insights-paths insights-section" id="reading-paths" data-nav-tone="light" aria-labelledby="insights-paths-title"><div class="wrap insights-paths-grid">
-    <div class="insights-paths-intro"><p class="eyebrow">${value(['Browse by topic','按主题阅读'],locale)}</p><h2 class="display" id="insights-paths-title">${value(['Air conditioning installation, repairs and maintenance guides','空调安装、维修与保养专题'],locale)}</h2><p class="insights-lead">${value(['Our articles cover equipment selection, fault diagnosis, routine maintenance and HVAC system operation.','专业文章涵盖设备选型、故障诊断、日常保养和暖通系统运行，结合具体设备与现场条件说明技术判断。'],locale)}</p></div>
+    <div class="insights-paths-intro"><p class="eyebrow">${value(['Browse by topic','按主题阅读'],locale)}</p><h2 class="display" id="insights-paths-title">${value(['Air conditioning installation, repairs and maintenance guides','空调安装、维修与保养专题'],locale)}</h2><p class="insights-lead">${value(['Our articles cover equipment selection, fault diagnosis, routine maintenance and HVAC system operation.','专业文章涵盖设备选型、故障诊断、日常保养和暖通系统运行，结合具体设备与现场条件说明技术判断。'],locale)}</p>
+    <figure class="insights-paths-visual"><img src="${img(illustration)}" width="${width}" height="${height}" alt="${value(['Building cutaway showing a residential wall split, office ceiling cassette, chiller and water pump','展示住宅壁挂机、办公室天花卡式机、冷水机组与水泵的建筑剖面示意'],locale)}" loading="lazy" decoding="async"></figure></div>
     <ol class="insights-path-list">${paths.map(({topic,lead,slugs},index)=>`<li><span class="insights-path-number" aria-hidden="true">0${index + 1}</span><div class="insights-path-copy"><h3>${value(adviceClusters[topic],locale)}</h3><p>${value(lead,locale)}</p></div>
       <ul>${slugs.map(slug=>{const item=findArticle(slug);return `<li>${link(item.title,articlePath(item),locale)}</li>`;}).join('')}</ul>
       <a class="insights-path-arrow" href="${route(topicPath(topic),locale)}" aria-label="${value(['Browse this topic','查看专题文章'],locale)} ${value(adviceClusters[topic],locale)}">↗</a></li>`).join('')}</ol>
@@ -92,12 +79,11 @@ function readingPaths(locale: Locale) {
 }
 
 function archive(articles: readonly AdviceArticle[], locale: Locale) {
-  const resultsMiddle = value(['articles','篇文章'],locale);
   return `<section class="insights-archive insights-section" id="latest" data-nav-tone="light" aria-labelledby="insights-archive-title" data-advice-archive>
     <div class="wrap"><div class="insights-archive-head"><div><p class="eyebrow">${value(['Latest insights','Latest Insights · 最新资讯'],locale)}</p><h2 class="display" id="insights-archive-title">${value(['Air Conditioning & HVAC Articles','空调与暖通专业文章'],locale)}</h2></div>
     <div class="insights-archive-tools" data-advice-controls hidden><input id="advice-archive-search" type="search" aria-label="${value(['Search articles','搜索文章'],locale)}" placeholder="${value(['Search equipment, symptoms or services','搜索设备、故障或服务'],locale)}" maxlength="120">
     <select id="advice-audience" aria-label="${value(['Property type','物业类型'],locale)}"><option value="">${value(['All property types','全部物业类型'],locale)}</option>${Object.entries(adviceAudiences).map(([key,label])=>`<option value="${key}">${value(label,locale)}</option>`).join('')}</select></div></div>
-    <div class="insights-archive-grid"><div class="insights-result-panel"><p class="insights-kicker">${value(['Content index','Content Index'],locale)}</p><p class="insights-result-count" role="status" aria-live="polite"><strong><span data-advice-count>${articles.length}</span> ${resultsMiddle}</strong></p><p class="insights-index-note">${value(['Search by equipment, symptoms or service, then use the topic and property filters to narrow the list.','可按设备、症状或服务搜索，再用主题和物业类型缩小阅读范围。'],locale)}</p></div>
+    <div class="insights-archive-grid"><div class="insights-result-panel"><p class="insights-kicker">${value(['Content index','专业内容索引'],locale)}</p><p class="insights-result-count"><strong>${value(['HVAC knowledge library','专业知识库'],locale)}</strong></p><p class="insights-index-note">${value(['Explore our growing collection of installation, fault diagnosis and maintenance articles. Search by equipment or symptom, or filter by topic and property type.','持续分享设备选型、故障诊断与保养知识。可按设备、症状搜索，或使用主题和物业类型筛选。'],locale)}</p><p class="insights-results-status" role="status" aria-live="polite">${value(['Matching results:','匹配结果：'],locale)} <span data-advice-count>${articles.length}</span></p></div>
     <div><ol class="insights-article-stream">${articles.map(item=>articleRow(item,locale)).join('')}</ol>
     <div class="insights-empty" data-advice-empty hidden><p>${value(['No articles match this search. Try an equipment name or broaden your filters.','没有找到相关文章。试试输入设备名称，或放宽筛选范围。'],locale)}</p><button type="button" class="insights-pill insights-pill-dark" data-advice-clear>${value(['Clear filters','清除筛选'],locale)}</button></div>
     <div class="insights-more-wrap"><button class="insights-pill insights-more" type="button" data-advice-more hidden>${value(['Load more articles','显示更多文章'],locale)} <span aria-hidden="true">＋</span></button></div></div></div></div>
@@ -132,7 +118,6 @@ export function buildAdviceHub(locale: Locale): Page {
   const title = t(hubTitle,locale);
   const heading = locale === 'zh' ? chineseTitle.map(line=>`<span>${escape(line)}</span>`).join('') : escape(t(hubTitle,locale));
   const ordered = [...adviceArticles].sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
-  const featured = adviceArticles.find(item=>item.featured) ?? findArticle('dripping');
   const [heroWidth,heroHeight] = articleImageSizes[adviceHeroImage];
   const heroImage = `<img class="insights-hero-image" src="${img(adviceHeroImage)}" width="${heroWidth}" height="${heroHeight}" alt="" fetchpriority="high" decoding="async">`;
   const html = `<section class="insights-hero" id="top" data-nav-tone="dark" aria-labelledby="insights-title"><div class="insights-hero-media" aria-hidden="true">${heroImage}</div><div class="wrap insights-hero-grid">
@@ -142,7 +127,7 @@ export function buildAdviceHub(locale: Locale): Page {
       <span class="insights-search-icon" aria-hidden="true">⌕</span><input type="search" id="advice-hero-search" name="q" maxlength="120" aria-label="${value(['Search articles','搜索资讯文章'],locale)}" placeholder="${value(['e.g. water leaks, VRF alarms, pump vibration','例如 壁挂机滴水、VRF 报警、泵房振动'],locale)}"><button class="insights-pill insights-pill-orange" type="submit">${value(['Search','搜索'],locale)}</button></form>
     <ul>${quickGuides.map(([slug,label])=>`<li>${link(label,articlePath(findArticle(slug)),locale)}</li>`).join('')}</ul>
     <p class="insights-finder-note">${value(['Search by equipment name, error code or symptoms. You can also start with one of the guides above.','可输入设备名称、故障代码或您观察到的现象，也可直接阅读上面列出的专业指南。'],locale)}</p></div>
-  </div></section>${topicNav(locale)}${feature(featured,locale)}${readingPaths(locale)}${archive(ordered,locale)}${seriesSection(locale)}${faqEntry(locale)}
+  </div></section>${topicNav(locale)}${readingPaths(locale)}${archive(ordered,locale)}${seriesSection(locale)}${faqEntry(locale)}
   <section class="insights-ask insights-section" id="ask-ellis" data-nav-tone="dark" aria-labelledby="insights-ask-title"><div class="wrap insights-ask-grid"><div>
     <p class="eyebrow">${value(['Ask Ellis','联系专业空调团队'],locale)}</p><h2 class="display" id="insights-ask-title">${value(['Questions for our HVAC team','专业空调团队答疑'],locale)}</h2>
     <p class="insights-lead">${value(['Tell our air conditioning team what equipment you have and what you’ve noticed. Include any error code if you have it.','请告诉我们设备类型、出现的现象和发生时间。如果有故障代码，也可以一并填写。'],locale)}</p></div>${form(locale,'',false,'question')}</div></section>`;
