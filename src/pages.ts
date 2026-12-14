@@ -22,6 +22,7 @@ import { buildAdviceDetails } from './advice-detail.ts';
 import { buildFaqHub } from './faq-hub.ts';
 import { buildContactPage } from './contact-page.ts';
 import { buildAboutPage } from './about-page.ts';
+import { withVisibleBreadcrumbs } from './visible-breadcrumbs.ts';
 import dictionary from './translations.json' with {type:'json'};
 
 type Schema = Record<string,unknown>;
@@ -253,7 +254,8 @@ export async function buildPages(locale: Locale): Promise<Page[]> {
     const html = $('main').html() ?? '';
     result.push({path:item.path,title:t(item.title,locale),description:t(item.description,locale),image:item.image,html});
   }
-  return result.map(page=>({...page,html:resolveEquipmentLinks(page.html)}));
+  const pages = result.map(page=>({...page,html:resolveEquipmentLinks(page.html)}));
+  return pages.map(page=>({...page,html:withVisibleBreadcrumbs(page,locale,pages)}));
 }
 
 

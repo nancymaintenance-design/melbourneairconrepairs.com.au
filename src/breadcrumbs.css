@@ -1,0 +1,67 @@
+/* Shared navigation only: retain each template's hero, columns and colours. */
+.site-shell nav.site-breadcrumbs {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  color:inherit;
+  font-family:inherit;
+  font-size:.875rem;
+  font-weight:500;
+  line-height:1.6;
+}
+.site-shell nav.site-breadcrumbs.site-breadcrumbs-added { margin:0 0 20px; }
+.site-shell nav.site-breadcrumbs > ol {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:5px 9px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.site-shell nav.site-breadcrumbs > ol > li {
+  display:inline-flex;
+  align-items:baseline;
+  gap:9px;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  padding:0;
+}
+.site-shell nav.site-breadcrumbs > ol > li + li::before {
+  content:"›" / "";
+  flex:none;
+  margin:0;
+  color:inherit;
+  opacity:.7;
+}
+.site-shell nav.site-breadcrumbs :is(a,[aria-current="page"]) {
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.site-shell nav.site-breadcrumbs a {
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:1px;
+  text-underline-offset:.25em;
+}
+.site-shell nav.site-breadcrumbs a:hover { text-decoration-thickness:2px; }
+.site-shell nav.site-breadcrumbs a:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:4px;
+  border-radius:2px;
+}
+.site-shell nav.site-breadcrumbs [aria-current="page"] {
+  color:inherit;
+  font-weight:600;
+  text-decoration:none;
+}
+/* Keep the new About trail below the existing fixed desktop header. */
+@media(min-width:901px) {
+  .about-editorial .credentials:has(.site-breadcrumbs-added) {
+    padding-top:clamp(120px,8vw,134px);
+  }
+}

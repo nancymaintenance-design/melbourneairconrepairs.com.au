@@ -53,6 +53,7 @@ function document(page: Page, locale: Locale, pages: readonly Page[], notFound =
   ${notFound ? '' : discoveryHeadLinks(locale)}
   <link rel="icon" href="${img('ellis-logo')}">${path === '/' || path.startsWith('/advice/topics/') ? '' : `<link rel="preload" as="image" href="${img(image)}" fetchpriority="high">`}
   <link rel="stylesheet" href="/assets/styles.css">${html.includes('data-contact-editorial-form') ? '<link rel="stylesheet" href="/assets/enquiry-form.css">' : ''}${path === '/' ? '<link rel="stylesheet" href="/assets/home-location.css"><link rel="stylesheet" href="/assets/home-brands.css">' : ''}${path === '/services/' ? '<link rel="stylesheet" href="/assets/equipment-services.css">' : ''}${path.startsWith('/services/') && path !== '/services/' ? '<link rel="stylesheet" href="/assets/service-detail.css">' : ''}${isAreaPage ? '<link rel="stylesheet" href="/assets/service-areas.css">' : ''}${isAdvice ? `<link rel="stylesheet" href="/assets/${isAdviceList ? 'advice-hub' : 'advice-detail'}.css">` : ''}${isFaq ? '<link rel="stylesheet" href="/assets/faq-hub.css">' : ''}${isContact ? '<link rel="stylesheet" href="/assets/contact-editorial.css">' : ''}${isAbout ? '<link rel="stylesheet" href="/assets/about-editorial.css">' : ''}${isEquipmentDetail ? '<link rel="stylesheet" href="/assets/equipment-service-detail.css">' : ''}<script type="module" src="/assets/site.js"></script>
+  ${!notFound && path !== '/' ? '<link rel="stylesheet" href="/assets/breadcrumbs.css">' : ''}
   ${schema ? `<script type="application/ld+json">${serializeStructuredData(schema)}</script>` : ''}
   </head><body${path === '/' ? ' class="home-page"' : path === '/services/' ? ' class="services-page"' : isAreaPage ? ' class="service-areas-page"' : path === '/advice/' ? ' class="insights-page insights-hub"' : isAdviceList ? ' class="insights-page"' : isFaq ? ' class="faq-page"' : ''}><div class="site-shell">${header(locale,path)}<main id="main" tabindex="-1">${html}</main>${footer(locale)}</div></body></html>`;
 }
@@ -68,6 +69,7 @@ async function redirect(from: string, to: string, locale: Locale, name = t(['Mel
 await mkdir(dist,{recursive:true});
 await cp('public',dist,{recursive:true});
 await cp('src/styles.css',resolve(dist,'assets/styles.css'));
+await cp('src/breadcrumbs.css',resolve(dist,'assets/breadcrumbs.css'));
 await cp('src/home-brands.css',resolve(dist,'assets/home-brands.css'));
 await cp('src/home-location.css',resolve(dist,'assets/home-location.css'));
 await cp('src/equipment-services.css',resolve(dist,'assets/equipment-services.css'));

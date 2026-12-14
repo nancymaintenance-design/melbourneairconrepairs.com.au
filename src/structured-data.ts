@@ -1,10 +1,11 @@
 import { load } from 'cheerio';
 import type { CheerioAPI } from 'cheerio';
 import type { AnyNode } from 'domhandler';
-import { address, brand, email, img, nav, owners, ownerPath, phoneLink, route, t } from './content.ts';
+import { address, brand, email, img, phoneLink, route } from './content.ts';
 import type { Locale } from './content.ts';
 import type { Page } from './pages.ts';
 import { serviceAreaPath, serviceAreas } from './service-areas-data.ts';
+import { breadcrumbSteps } from './breadcrumbs.ts';
 
 type Entity = Record<string,unknown>;
 interface NamedLink { name:string; url:string }
@@ -49,38 +50,6 @@ function visibleLinks($:CheerioAPI, canonical:string, origin:string, locale:Loca
     const url = absoluteUrl(href,canonical,origin,locale);
     return name && url ? [{name,url}] : [];
   });
-}
-
-function breadcrumbLinks(page:Page, locale:Locale, pages:readonly Page[], $:CheerioAPI, canonical:string, origin:string, heading:string):NamedLink[] {
-  const result:NamedLink[] = [];
-  const breadcrumb = $('nav.breadcrumbs, nav.advice-detail-breadcrumb').first();
-  if (breadcrumb.length) {
-    breadcrumb.find('a[href]').each((_index,element)=>{
-      const name = visibleText($,element);
-      const url = absoluteUrl($(element).attr('href') ?? '',canonical,origin,locale);
-      if (name && url && new URL(url).origin === origin) result.push({name,url});
-    });
-  }
-  if (!result.length) {
-    result.push({name:t(['Home','首页'],locale),url:new URL(languagePath('/',locale),origin).href});
-    if (page.parent && page.parent !== '/') {
-      if (page.parent.startsWith('/services/') && page.parent !== '/services/') {
-        result.push({name:t(nav.find(item=>item.path === '/services/')!.label,locale),url:new URL(languagePath('/services/',locale),origin).href});
-      }
-      const parentLabel = nav.find(item=>item.path === page.parent)?.label ?? owners.find(item=>ownerPath(item.slug) === page.parent)?.name;
-      const parentPage = pages.find(item=>item.path === page.parent);
-      const name = parentLabel ? t(parentLabel,locale) : parentPage?.title;
-      if (name) result.push({name,url:new URL(languagePath(page.parent,locale),origin).href});
-    }
-  }
-  if (page.path !== '/' && !result.some(item=>item.url === canonical)) result.push({name:heading,url:canonical});
-  const canonicalSteps = result.map(item=>{
-    const url = new URL(item.url);
-    url.search = '';
-    url.hash = '';
-    return {name:item.name,url:url.href};
-  });
-  return canonicalSteps.filter((item,index)=>canonicalSteps.findIndex(other=>other.url === item.url) === index);
 }
 
 function existingList(schema:Entity | undefined):Entity | undefined {
@@ -191,11 +160,12 @@ export function buildStructuredData(page:Page, locale:Locale, inputOrigin:string
     '@id':webpageId,url:canonical,name:heading,description:page.description,inLanguage:language,
     isPartOf:reference(websiteId),about:reference(organizationId),image
   };
-  const breadcrumbs:Entity = {'@type':'BreadcrumbList','@id':breadcrumbId,itemListElement:breadcrumbLinks(page,locale,pages,$,canonical,origin,heading).map((item,index)=>({
-    '@type':'ListItem',position:index + 1,name:item.name,item:item.url
+  const steps = breadcrumbSteps(page,locale,pages);
+  const breadcrumbs:Entity = {'@type':'BreadcrumbList','@id':breadcrumbId,itemListElement:steps.map((item,index)=>({
+    '@type':'ListItem',position:index + 1,name:item.name,item:new URL(route(item.path,locale),origin).href
   }))};
   const graph:Entity[] = [organization,website,webpage];
-  if (page.path !== '/') {
+  if (steps.length >= 2) {
     webpage.breadcrumb = reference(breadcrumbId);
     graph.push(breadcrumbs);
   }
