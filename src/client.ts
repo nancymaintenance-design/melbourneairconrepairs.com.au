@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { t } from './content.ts';
-import { prepareEnquiry, validPhone } from './enquiry.ts';
+import { openEnquiryDraft, prepareEnquiry, validPhone } from './enquiry.ts';
 import { getLeadAttributionHeaders } from './enquiry-attribution.ts';
 import { findLinkedArea, findLinkedEquipment, initEquipmentServices } from './equipment-client.ts';
 import { initHomeBrandScroll } from './home-brands-client.ts';
@@ -149,6 +149,15 @@ switchLanguage?.addEventListener('click',()=>{
   switchLanguage.href = destination.href;
 });
 
+let directEnquiryAvailable = false;
+if (form) {
+  void fetch('/api/enquiry', { cache: 'no-store' })
+    .then(async response => {
+      if (response.ok) directEnquiryAvailable = (await response.json()).enabled === true;
+    })
+    .catch(() => { /* Preserve the mail draft if delivery status is unknown. */ });
+}
+
 let pendingRequest = { fingerprint: '', id: '' };
 let sendingEnquiry = false;
 form?.addEventListener('submit',async event=>{
@@ -166,6 +175,13 @@ form?.addEventListener('submit',async event=>{
   text.value = draft.body;
   status.hidden = false;
   const line = status.querySelector('p')!;
+  if (!directEnquiryAvailable) {
+    line.textContent = questionEnquiry
+      ? t(['Draft ready. You can also copy your question below.','邮件草稿已准备好。您也可以复制下方的问题内容。'],locale)
+      : t(['Draft ready. If your email app did not open, copy the enquiry below.','草稿已准备好。若邮件应用未打开，可以复制询盘内容。'],locale);
+    openEnquiryDraft(draft);
+    return;
+  }
   const payload = { fields: Object.fromEntries(data), locale, serviceLabel, question: questionEnquiry };
   const fingerprint = JSON.stringify(payload);
   if (fingerprint !== pendingRequest.fingerprint) pendingRequest = { fingerprint, id: crypto.randomUUID() };

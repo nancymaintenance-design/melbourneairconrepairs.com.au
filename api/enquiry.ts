@@ -9,6 +9,12 @@ const allowedFields = [
 
 const json = (status: number, accepted = false) => Response.json({ accepted }, { status });
 
+export function GET() {
+  return Response.json({ enabled: Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) }, {
+    headers: { 'Cache-Control': 'no-store' },
+  });
+}
+
 export async function POST(request: Request) {
   if (request.method !== 'POST') return json(405);
   const origin = request.headers.get('origin');

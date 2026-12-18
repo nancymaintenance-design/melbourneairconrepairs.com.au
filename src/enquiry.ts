@@ -1,4 +1,4 @@
-import { t } from './content.ts';
+import { email, t } from './content.ts';
 import type { Locale, Text } from './content.ts';
 import type { EquipmentCategory } from './equipment-data.ts';
 
@@ -47,4 +47,8 @@ export function prepareEnquiry(data: FormData, serviceLabel: string, locale: Loc
     subject:question ? t(['Ellis HVAC question','Ellis 暖通空调问题'],locale) : t(['Ellis HVAC enquiry - ','Ellis 暖通空调询盘：'],locale) + serviceLabel,
     body
   };
+}
+
+export function openEnquiryDraft(draft: ReturnType<typeof prepareEnquiry>) {
+  window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
 }
