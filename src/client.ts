@@ -1,7 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { t } from './content.ts';
-import { openEnquiryDraft, prepareEnquiry, validPhone } from './enquiry.ts';
+import { prepareEnquiry, validPhone } from './enquiry.ts';
+import { getLeadAttributionHeaders } from './enquiry-attribution.ts';
 import { findLinkedArea, findLinkedEquipment, initEquipmentServices } from './equipment-client.ts';
 import { initHomeBrandScroll } from './home-brands-client.ts';
 import { findEquipmentIssue } from './equipment-enquiry.ts';
@@ -148,8 +149,11 @@ switchLanguage?.addEventListener('click',()=>{
   switchLanguage.href = destination.href;
 });
 
-form?.addEventListener('submit',event=>{
+let pendingRequest = { fingerprint: '', id: '' };
+let sendingEnquiry = false;
+form?.addEventListener('submit',async event=>{
   event.preventDefault();
+  if (sendingEnquiry) return;
   const data = new FormData(form);
   const input = form.querySelector<HTMLInputElement>('#phone')!;
   const cleaned = String(data.get('phone') ?? '').trim();
@@ -161,10 +165,33 @@ form?.addEventListener('submit',event=>{
   const text = document.querySelector<HTMLTextAreaElement>('#draft-text')!;
   text.value = draft.body;
   status.hidden = false;
-  status.querySelector('p')!.textContent = questionEnquiry
-    ? t(['Draft ready. You can also copy your question below.','邮件草稿已准备好。您也可以复制下方的问题内容。'],locale)
-    : t(['Draft ready. If your email app did not open, copy the enquiry below.','草稿已准备好。若邮件应用未打开，可以复制询盘内容。'],locale);
-  openEnquiryDraft(draft);
+  const line = status.querySelector('p')!;
+  const payload = { fields: Object.fromEntries(data), locale, serviceLabel, question: questionEnquiry };
+  const fingerprint = JSON.stringify(payload);
+  if (fingerprint !== pendingRequest.fingerprint) pendingRequest = { fingerprint, id: crypto.randomUUID() };
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  sendingEnquiry = true;
+  if (submit) submit.disabled = true;
+  form.setAttribute('aria-busy', 'true');
+  line.textContent = t(['Sending your enquiry…','正在提交咨询……'],locale);
+  try {
+    const response = await fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { ...getLeadAttributionHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, requestId: pendingRequest.id }),
+      signal: AbortSignal.timeout(12000),
+    });
+    const result = await response.json();
+    if (!response.ok || result.accepted !== true) throw new Error('Enquiry delivery was not accepted');
+    line.textContent = t(['Thank you. We received your enquiry.','感谢您的咨询，我们已收到。'],locale);
+    pendingRequest = { fingerprint: '', id: '' };
+  } catch {
+    line.textContent = t(['We could not send your enquiry. Try again or copy it below to email us.','暂时无法提交咨询。请重试，或复制下方内容后通过电邮联系。'],locale);
+  } finally {
+    sendingEnquiry = false;
+    form.removeAttribute('aria-busy');
+    if (submit) submit.disabled = false;
+  }
 });
 form?.addEventListener('input',event=>{
   if (event.target instanceof HTMLInputElement && event.target.type === 'tel') event.target.setCustomValidity('');

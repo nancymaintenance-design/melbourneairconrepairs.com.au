@@ -90,7 +90,7 @@ export function enquiryPanel(locale: Locale, {selected = '', variant = 'service'
   const initial = selectedLabels.map(label=>t(label,locale)).join(' · ');
   const detailsLabel:Text = question ? ['Your question','问题描述'] : ['How can we help?','您希望我们提供什么帮助？'];
   const detailsPrompt:Text = question ? ['Tell us the system, what you noticed and when it began.','请描述设备、出现的问题和发生时间。'] : ['For example, the air conditioner is running but one room stays warm.','例如 空调在运行，但有一个房间不制冷。'];
-  const submitLabel:Text = question ? ['Open question draft','打开问题邮件草稿'] : ['Open enquiry draft','打开咨询邮件草稿'];
+  const submitLabel:Text = question ? ['Send question','提交问题'] : ['Send enquiry','提交咨询'];
   return `<div class="intake-panel enquiry-form-panel" id="contact-project" tabindex="-1">
     <div class="form-head">
       <h2 class="display" id="contact-form-title">${value(['Enquiry form','联系表单'],locale)}</h2>

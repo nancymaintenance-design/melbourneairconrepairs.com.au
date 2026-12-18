@@ -1,4 +1,4 @@
-import { email, t } from './content.ts';
+import { t } from './content.ts';
 import type { Locale, Text } from './content.ts';
 import type { EquipmentCategory } from './equipment-data.ts';
 
@@ -48,9 +48,3 @@ export function prepareEnquiry(data: FormData, serviceLabel: string, locale: Loc
     body
   };
 }
-
-export function openEnquiryDraft(draft: ReturnType<typeof prepareEnquiry>) {
-  // Delivery boundary. An approved enquiry API can receive the validated fields here.
-  window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
-}
-
