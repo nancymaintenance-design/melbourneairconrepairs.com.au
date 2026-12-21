@@ -12,8 +12,8 @@ import { buildStructuredData, serializeStructuredData } from './structured-data.
 import { buildDiscoveryFiles, discoveryHeadLinks } from './content-discovery.ts';
 import { pageLastModified } from './content-dates.ts';
 
-const origin = new URL(process.env.SITE_URL || 'http://127.0.0.1:' + (process.env.PORT || '4179')).origin;
-const indexing = Boolean(process.env.SITE_URL) && new URL(origin).protocol === 'https:';
+import { siteConfiguration } from './site-configuration.ts';
+const { origin, indexing } = siteConfiguration();
 const dist = resolve('dist');
 const locales: Locale[] = ['en','zh'];
 

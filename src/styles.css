@@ -555,3 +555,8 @@ main:focus{outline:none}
   background:linear-gradient(180deg,#06151d54,transparent 34%,#06151d22);
   pointer-events:none;
 }
+
+/* Seasonal brand decoration, matching Perth: no layout or pointer changes. */
+.site-header .brand-word{position:relative}
+.site-header .brand-word::after{content:"";position:absolute;right:-10px;top:-23px;width:38px;height:26px;background:url('/assets/seasonal/christmas-hat.webp') center/contain no-repeat;transform:translateY(.5em) rotate(42deg);pointer-events:none}
+@media(max-width:920px){.site-header .brand-word::after{right:-6px;top:-19px;width:30px;height:21px}}

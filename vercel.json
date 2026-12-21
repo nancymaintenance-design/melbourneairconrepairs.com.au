@@ -3,16 +3,86 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/enquiry.ts": { "includeFiles": "src/{content,enquiry}.ts" }
+    "api/enquiry.ts": {
+      "includeFiles": "src/{content,enquiry}.ts"
+    }
   },
   "headers": [
-    { "source": "/feed.xml", "headers": [{ "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" }] },
-    { "source": "/zh/feed.xml", "headers": [{ "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" }] },
-    { "source": "/feed.json", "headers": [{ "key": "Content-Type", "value": "application/feed+json; charset=utf-8" }] },
-    { "source": "/zh/feed.json", "headers": [{ "key": "Content-Type", "value": "application/feed+json; charset=utf-8" }] },
-    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/zh/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/sitemap.xml", "headers": [{ "key": "Content-Type", "value": "application/xml; charset=utf-8" }] }
+    {
+      "source": "/feed.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/zh/feed.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/feed.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/feed+json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/zh/feed.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/feed+json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/zh/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "statusCode": 308,
+      "destination": "https://www.melbourneairconrepairs.com.au/:path*",
+      "source": "/:path*",
+      "has": [
+        {
+          "value": "^melbourneairconrepairscomau\\.vercel\\.app$",
+          "type": "host"
+        }
+      ]
+    }
   ]
 }
-
