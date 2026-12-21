@@ -78,7 +78,7 @@
       "source": "/:path*",
       "has": [
         {
-          "value": "melbourneairconrepairscomau\\.vercel\\.app",
+          "value": "melbourneairconrepairscomau.vercel.app",
           "type": "host"
         }
       ],
@@ -86,3 +86,4 @@
     }
   ]
 }
+
