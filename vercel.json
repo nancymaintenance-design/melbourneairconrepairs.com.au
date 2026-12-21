@@ -74,6 +74,28 @@
   ],
   "redirects": [
     {
+      "destination": "https://www.melbourneairconrepairs.com.au/",
+      "source": "/",
+      "has": [
+        {
+          "value": "melbourneairconrepairscomau.vercel.app",
+          "type": "host"
+        }
+      ],
+      "permanent": true
+    },
+    {
+      "destination": "https://www.melbourneairconrepairs.com.au/:path*/",
+      "source": "/:path*/",
+      "has": [
+        {
+          "value": "melbourneairconrepairscomau.vercel.app",
+          "type": "host"
+        }
+      ],
+      "permanent": true
+    },
+    {
       "destination": "https://www.melbourneairconrepairs.com.au/:path*",
       "source": "/:path*",
       "has": [
@@ -86,4 +108,3 @@
     }
   ]
 }
-
