@@ -74,15 +74,15 @@
   ],
   "redirects": [
     {
-      "statusCode": 308,
       "destination": "https://www.melbourneairconrepairs.com.au/:path*",
       "source": "/:path*",
       "has": [
         {
-          "value": "^melbourneairconrepairscomau\\.vercel\\.app$",
+          "value": "melbourneairconrepairscomau\\.vercel\\.app",
           "type": "host"
         }
-      ]
+      ],
+      "permanent": true
     }
   ]
 }
