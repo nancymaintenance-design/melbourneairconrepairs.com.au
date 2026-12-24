@@ -5,7 +5,7 @@ export const route = (path: string, locale: Locale) => locale === 'en' ? path : 
 export const brand = 'Ellis Services Group';
 export const phone = '0425 170 688';
 export const phoneLink = 'tel:+61425170688';
-export const email = 'handyman.lvric@gmail.com';
+export const email = 'handyman.lyric@gmail.com';
 export const address = '459 Collins Street, Melbourne, VIC 3000';
 export const img = (name: string) => '/assets/images/' + name + '.webp';
 export const nav: {slug: string; path: string; label: Text; title: Text; description: Text; image: string}[] = [
