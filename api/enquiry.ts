@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { email } from '../src/content.ts';
 import { prepareEnquiry, validPhone } from '../src/enquiry.ts';
 
@@ -47,7 +47,8 @@ export async function POST(request: Request) {
   const service = typeof value.serviceLabel === 'string'
     ? value.serviceLabel.trim().replace(/[\r\n]+/g, ' ').slice(0, 130)
     : '';
-  const draft = prepareEnquiry(fields, service, value.locale === 'zh' ? 'zh' : 'en', value.question === true);
+  const locale = value.locale === 'zh' ? 'zh' : 'en';
+  const draft = prepareEnquiry(fields, service, locale, value.question === true);
   const id = typeof value.requestId === 'string' && /^[a-f0-9-]{36}$/i.test(value.requestId)
     ? value.requestId : randomUUID();
   try {
@@ -67,8 +68,60 @@ export async function POST(request: Request) {
     });
     if (!response.ok) return json(502);
     const receipt = await response.json();
-    return typeof receipt?.id === 'string' && receipt.id.length > 0 ? json(202, true) : json(502);
+    if (typeof receipt?.id !== 'string' || receipt.id.length === 0) return json(502);
+    // The business enquiry is already accepted. A failed customer acknowledgement
+    // must never make the visitor resubmit or duplicate the business enquiry.
+    if (replyTo) await acknowledgeCustomer(apiKey, from, replyTo, name, locale);
+    return json(202, true);
   } catch { return json(502); }
+}
+
+// Plain-text acknowledgement; do not echo project details or user-supplied links.
+async function acknowledgeCustomer(apiKey: string, from: string, recipient: string, name: string, locale: 'en' | 'zh') {
+  const cleanedName = name.trim().replace(/[\r\n\t]+/g, ' ').slice(0, 60);
+  const safeName = /^[\p{L}\p{M} .’'-]+$/u.test(cleanedName) && /\p{L}/u.test(cleanedName) ? cleanedName : '';
+  const subject = locale === 'zh' ? '已收到您的空调维修服务咨询 | Ellis Services Group' : 'We have received your air conditioning enquiry | Ellis Services Group';
+  const text = locale === 'zh'
+    ? [
+      safeName ? safeName + '，您好：' : '您好：',
+      '我们已收到您的空调维修、安装或维护咨询。',
+      '团队可能正在现场施工，无法及时查看邮件。',
+      '如需紧急帮助，请直接致电 0425 170 688，不要等待邮件回复。',
+      '我们会通过您提供的联系方式与您联系。此回执不代表预约或到访时间已确认。',
+      'Ellis Services Group | 墨尔本空调服务团队',
+    ].join('\r\n\r\n')
+    : [
+      safeName ? 'Hi ' + safeName + ',' : 'Hello,',
+      'Thank you for your enquiry about air conditioning services. We have received your message.',
+      'Our team may be on site and unable to check emails immediately.',
+      'If you need urgent assistance, please call 0425 170 688 directly rather than waiting for an email reply.',
+      'We will contact you using the details you provided. This acknowledgement does not confirm a booking or attendance time.',
+      'Ellis Services Group | Melbourne Air Conditioning Team',
+    ].join('\r\n\r\n');
+  // At most one acknowledgement per recipient in an hourly bucket, including retries.
+  // Separate it from the lead email to avoid double-counting enquiries.
+  const bucket = Math.floor(Date.now() / 3_600_000);
+  const recipientHash = createHash('sha256').update(recipient.toLowerCase() + ':' + bucket).digest('hex');
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'melbourne-hvac-ack-' + recipientHash,
+      },
+      signal: AbortSignal.timeout(2500),
+      body: JSON.stringify({
+        from, to: [recipient], reply_to: email, subject, text,
+        tags: [{ name: 'message_type', value: 'enquiry_acknowledgement' }, { name: 'site', value: 'melbourneairconrepairs-com-au' }],
+      }),
+    });
+    // An idempotency conflict is expected when a recipient already received an
+    // acknowledgement with a different name or language in this hour.
+    if (!response.ok && response.status !== 409) console.warn('HVAC acknowledgement not accepted:', response.status);
+  } catch {
+    console.warn('HVAC acknowledgement request failed');
+  }
 }
 
 // Keep attribution on the Resend request, separate from the visible message.
